@@ -119,7 +119,7 @@ window.POSMO_TOKENS = {
     function ensureHoverBox() {
       if (hoverBox) return hoverBox;
       hoverBox = document.createElement('div');
-      hoverBox.style.cssText = 'position:fixed;pointer-events:none;z-index:9998;border:2px solid #FF3B00;background:rgba(255,59,0,0.08);display:none;transition:all 80ms ease;';
+      hoverBox.style.cssText = 'position:fixed;pointer-events:none;z-index:9998;border:2px solid #FF3B00;background:rgba(255,59,0,0.08);display:none;transition:left 80ms ease,top 80ms ease,width 80ms ease,height 80ms ease;';
       document.body.appendChild(hoverBox);
       return hoverBox;
     }
