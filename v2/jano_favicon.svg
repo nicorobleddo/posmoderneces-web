@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360">
+  <title>POSMODERNECES — Isologo Jano Final CERRADO (V3 Monolítica · W=4.6A · B=0.5A)</title>
+  <rect width="360" height="360" fill="#FFFFFF"/>
+  <g fill="none" stroke="#141413" stroke-width="14" stroke-linecap="square" stroke-linejoin="miter">
+    <!-- Contorno exterior exacto V3 Monolítica (capitel pesado, dintel continuo, muesca B) -->
+    <path d="M 60 66 L 300 66 L 300 170 L 326 222 L 300 222 L 300 274 L 274 274 L 274 300 L 86 300 L 86 274 L 60 274 L 60 222 L 34 222 L 60 170 Z"/>
+    <!-- Cara izquierda: bloque ceja de adulto + trazo horizontal interno -->
+    <path d="M 60 118 L 142 118 L 142 210 L 124 222 L 60 222"/>
+    <line x1="60" y1="140" x2="120" y2="140"/>
+    <!-- Eje central quebrado -->
+    <path d="M 300 118 L 216 118 L 174 158 L 200 190 L 166 220 L 178 300"/>
+    <!-- Cara derecha: ojo sólido -->
+    <circle cx="260" cy="146" r="12.5" fill="#141413" stroke="none"/>
+  </g>
+</svg>
