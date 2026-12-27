@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="es-AR" data-tone="color">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POSMODERNECES · Arquitectura y oficio desde Buenos Aires</title>
+  <meta name="description" content="Medio editorial contemporáneo de arquitectura, construcción, ciudad, economía del oficio e IA desde Buenos Aires." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="POSMODERNECES · Archivo abierto de arquitectura y oficio" />
+  <meta property="og:description" content="Obras con datos verificables, entrevistas y lectura crítica sobre la práctica contemporánea desde Buenos Aires." />
+  <meta property="og:locale" content="es_AR" />
+  <link rel="icon" type="image/svg+xml" href="./v2/jano_favicon.svg" />
+  <style>
+    /* Tipografías libres (SIL OFL) locales en 05_WEB/v2/fonts/ — tildes completos y aptas para GitHub Pages */
+    @font-face {
+      font-family: 'Archivo';
+      src: url('./v2/fonts/archivo-latin-800.woff2') format('woff2');
+      font-weight: 800; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Archivo';
+      src: url('./v2/fonts/archivo-latin-700.woff2') format('woff2');
+      font-weight: 700; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Inter';
+      src: url('./v2/fonts/inter-latin-400.woff2') format('woff2');
+      font-weight: 400; font-style: normal; font-display: swap;
+    }
+    @font-face {
+      font-family: 'Inter';
+      src: url('./v2/fonts/inter-latin-600.woff2') format('woff2');
+      font-weight: 600; font-style: normal; font-display: swap;
+    }
+  </style>
+  <link rel="stylesheet" href="./v2/sistema.css" />
+</head>
+<body data-section="scroll">
+
+  <!-- Apertura: isologo Jano V3 trazándose + aceleración hacia Scroll -->
+  <div class="intro-curtain is-hidden" id="introCurtain" role="status" aria-label="Apertura POSMODERNECES">
+    <div class="intro-inner" id="introInner">
+      <div class="intro-mark" id="introMark" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="184" height="184">
+          <g fill="none" stroke="#FAF9F6" stroke-width="14" stroke-linecap="square" stroke-linejoin="miter">
+            <path class="jano-stroke" d="M 60 66 L 300 66 L 300 170 L 326 222 L 300 222 L 300 274 L 274 274 L 274 300 L 86 300 L 86 274 L 60 274 L 60 222 L 34 222 L 60 170 Z"/>
+            <path class="jano-stroke" d="M 60 118 L 142 118 L 142 210 L 124 222 L 60 222"/>
+            <line class="jano-stroke" x1="60" y1="140" x2="120" y2="140"/>
+            <path class="jano-stroke" d="M 300 118 L 216 118 L 174 158 L 200 190 L 166 220 L 178 300"/>
+            <circle class="jano-eye" cx="260" cy="146" r="12.5" fill="#FAF9F6" stroke="none"/>
+          </g>
+        </svg>
+      </div>
+      <div class="intro-wordmark" id="introWordmark">POSMODERNECES</div>
+      <div class="intro-sub" id="introSub">ARCHIVO ABIERTO</div>
+    </div>
+  </div>
+
+  <!-- Cursor AutoCAD (crosshair + pickbox central con contraste adaptativo) -->
+  <div class="v2-cad-cursor" id="v2CadCursor" aria-hidden="true">
+    <svg viewBox="0 0 32 32" width="32" height="32">
+      <g class="cad-axes">
+        <line x1="16" y1="0" x2="16" y2="12" />
+        <line x1="16" y1="20" x2="16" y2="32" />
+        <line x1="0" y1="16" x2="12" y2="16" />
+        <line x1="20" y1="16" x2="32" y2="16" />
+      </g>
+      <rect class="cad-box" x="12" y="12" width="8" height="8" />
+    </svg>
+  </div>
+
+  <!-- Barra superior en 4 islas flotantes arquitectónicas -->
+  <header class="v2-topbar" id="v2Topbar">
+    <div class="v2-topbar-left">
+      <button type="button" class="v2-brand-btn" id="brandHomeBtn" aria-label="POSMODERNECES Scroll">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="24" height="24" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="16" stroke-linecap="square" stroke-linejoin="miter">
+            <path d="M 60 66 L 300 66 L 300 170 L 326 222 L 300 222 L 300 274 L 274 274 L 274 300 L 86 300 L 86 274 L 60 274 L 60 222 L 34 222 L 60 170 Z"/>
+            <path d="M 60 118 L 142 118 L 142 210 L 124 222 L 60 222"/>
+            <line x1="60" y1="140" x2="120" y2="140"/>
+            <path d="M 300 118 L 216 118 L 174 158 L 200 190 L 166 220 L 178 300"/>
+            <circle cx="260" cy="146" r="13" fill="currentColor" stroke="none"/>
+          </g>
+        </svg>
+        <span class="v2-brand-name">POSMODERNECES</span>
+      </button>
+
+      <div class="v2-mobile-tools">
+        <button type="button" class="v2-util-btn" id="btnSumateMobile">Sumate</button>
+        <button type="button" class="v2-util-btn is-on" id="btnSoundToggleMobile" aria-pressed="true">Audio</button>
+      </div>
+    </div>
+
+    <nav class="v2-nav-bar" id="v2NavPills" aria-label="Secciones principales">
+      <button type="button" class="v2-nav-item" data-section="scroll">Scroll</button>
+      <button type="button" class="v2-nav-item" data-section="obras">Obras</button>
+      <button type="button" class="v2-nav-item" data-section="voces">Voces</button>
+      <button type="button" class="v2-nav-item" data-section="ahora">Ahora</button>
+      <button type="button" class="v2-nav-item" data-section="nosotros">Nosotros</button>
+    </nav>
+
+    <div class="v2-topbar-right">
+      <div class="v2-collab-wrap">
+        <button type="button" class="v2-collab-cluster" id="v2CollabBtn" aria-describedby="v2CollabPopover" title="Red editorial en construcción y convocatoria abierta en Nosotros">
+          <span class="v2-collab-avatars" id="v2CollabAvatars" aria-hidden="true"></span>
+          <span class="v2-collab-live">
+            <span class="v2-live-dot" aria-hidden="true"></span>
+            <span>+ 6 colaboradores</span>
+          </span>
+        </button>
+        <div class="v2-collab-popover" id="v2CollabPopover" role="tooltip">
+          <div class="v2-collab-pop-head">Red en construcción · Maqueta UX</div>
+          <p class="v2-collab-pop-copy">Convocatoria abierta a estudios, docentes y estudiantes para sumar obras y conversaciones junto a Nicolás O. Robledo.</p>
+          <span class="v2-collab-pop-cta">Sumate en Nosotros &rarr;</span>
+        </div>
+      </div>
+
+      <div class="v2-topbar-utils">
+        <span class="v2-clock" id="v2BaClock" aria-label="Hora en Buenos Aires">BS AS --:--</span>
+        <button type="button" class="v2-util-btn is-on" id="btnSoundToggle" aria-pressed="true" title="Activar o silenciar efectos táctiles">Audio</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Lienzo dinámico donde montan las secciones -->
+  <div id="v2Announce" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+  <main class="v2-main" id="v2Main">
+    <div id="v2Stage" class="v2-stage"></div>
+  </main>
+
+  <!-- Modal Ficha v1.0 compartido -->
+  <div class="v2-modal-bg" id="v2ModalBg" aria-hidden="true">
+    <div class="v2-modal" id="v2ModalBox" role="dialog" aria-modal="true" aria-labelledby="v2ModalTitle">
+      <div class="v2-modal-top">
+        <span class="v2-modal-meta" id="v2ModalMeta"></span>
+        <div class="v2-modal-actions">
+          <button type="button" class="v2-btn" id="v2ModalCopyLink">Copiar enlace</button>
+          <button type="button" class="v2-btn v2-btn-primary" id="v2ModalClose">Cerrar</button>
+        </div>
+      </div>
+      <h2 class="v2-modal-title" id="v2ModalTitle"></h2>
+      <div id="v2ModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 1. Motor de motion local (GSAP + ScrollTrigger + Lenis) + Audio táctil + Tokens + Datos -->
+  <script src="./v2/vendor/gsap.min.js" charset="UTF-8"></script>
+  <script src="./v2/vendor/ScrollTrigger.min.js" charset="UTF-8"></script>
+  <script src="./v2/vendor/lenis.min.js" charset="UTF-8"></script>
+  <script src="./v2/audio.js" charset="UTF-8"></script>
+  <script src="./v2/tokens_diseno.js" charset="UTF-8"></script>
+  <script src="./datos_web.js" charset="UTF-8"></script>
+
+  <!-- 2. Núcleo público window.POSMO_V2 -->
+  <script>
+    (function () {
+      'use strict';
+
+      if (window.gsap && window.ScrollTrigger) {
+        window.gsap.registerPlugin(window.ScrollTrigger);
+      }
+
+      const SECTIONS = ['scroll', 'obras', 'voces', 'ahora', 'nosotros'];
+      const SECTION_TITLES = {
+        scroll: 'Scroll',
+        obras: 'Obras',
+        voces: 'Voces',
+        ahora: 'Ahora',
+        nosotros: 'Nosotros'
+      };
+      const INTRO_KEY = 'posmo_v2_intro_seen';
+
+      const registry = new Map();
+      let booted = false;
+      let activeSection = 'scroll';
+      let currentMountedMod = null;
+      let introTl = null;
+      let introReadyCbs = [];
+      let introFinished = true;
+      let revOn = false;
+      let currentModalItem = null;
+      let currentModalIdx = 0;
+      let lenis = null;
+      let sectionWantsLenis = true;
+      let isTransitioning = false;
+      let isClosingModal = false;
+      let prevFocusEl = null;
+      let activeLoupeStop = null;
+
+      const rmMq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+      let reducedMotion = !!(rmMq && rmMq.matches);
+      if (rmMq) {
+        const onRmChange = (e) => {
+          reducedMotion = !!e.matches;
+          if (reducedMotion && lenis) {
+            try { lenis.stop(); } catch (err) {}
+          } else if (!reducedMotion && !lenis) {
+            initLenis();
+            syncLenisForSection();
+          } else {
+            syncLenisForSection();
+          }
+        };
+        if (typeof rmMq.addEventListener === 'function') rmMq.addEventListener('change', onRmChange);
+        else if (typeof rmMq.addListener === 'function') rmMq.addListener(onRmChange);
+      }
+
+      function isReducedMotion() {
+        return reducedMotion;
+      }
+
+      function announce(msg) {
+        const el = document.getElementById('v2Announce');
+        if (!el) return;
+        el.textContent = '';
+        requestAnimationFrame(() => { el.textContent = msg || ''; });
+      }
+
+      function computeSectionWantsLenis(secId) {
+        const id = secId || activeSection;
+        if (id === 'scroll' && window.innerWidth >= 768) return false;
+        return true;
+      }
+
+      function syncLenisForSection() {
+        sectionWantsLenis = computeSectionWantsLenis(activeSection);
+        const modalBg = document.getElementById('v2ModalBg');
+        const modalOpen = !!(modalBg && modalBg.classList.contains('open'));
+        if (!lenis) return;
+        if (reducedMotion || modalOpen || !sectionWantsLenis) {
+          try { lenis.stop(); } catch (e) {}
+        } else {
+          try { lenis.start(); } catch (e) {}
+        }
+      }
+
+      function initLenis() {
+        if (reducedMotion || lenis || typeof window.Lenis !== 'function') return;
+        try {
+          lenis = new window.Lenis({
+            duration: 1.0,
+            easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+            smoothWheel: true,
+            touchMultiplier: 1.4
+          });
+          if (window.ScrollTrigger) {
+            lenis.on('scroll', window.ScrollTrigger.update);
+          }
+          if (window.gsap && window.gsap.ticker) {
+            window.gsap.ticker.add(function (time) {
+              if (lenis) lenis.raf(time * 1000);
+            });
+            window.gsap.ticker.lagSmoothing(0);
+          }
+        } catch (e) {
+          lenis = null;
+        }
+      }
+
+      function scrollToTarget(target, opts) {
+        const o = opts || {};
+        if (lenis && !reducedMotion && sectionWantsLenis) {
+          lenis.scrollTo(target, {
+            offset: typeof o.offset === 'number' ? o.offset : -74,
+            duration: typeof o.duration === 'number' ? o.duration : 1.0,
+            immediate: !!o.immediate
+          });
+        } else if (typeof target === 'number') {
+          window.scrollTo({ top: target, behavior: o.immediate || reducedMotion ? 'auto' : 'smooth' });
+        } else if (target && typeof target.scrollIntoView === 'function') {
+          target.scrollIntoView({ behavior: o.immediate || reducedMotion ? 'auto' : 'smooth', block: 'start' });
+        }
+      }
+
+      function refreshMotion() {
+        if (window.ScrollTrigger) {
+          try { window.ScrollTrigger.refresh(); } catch (e) {}
+        }
+      }
+
+      function getData() {
+        return window.POSMODERNECES_WEB || null;
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function janoSvg(opts) {
+        const cfg = opts || {};
+        const size = cfg.size || 360;
+        const stroke = cfg.stroke || 'currentColor';
+        const eye = cfg.eye || 'currentColor';
+        const strokeWidth = cfg.strokeWidth || 14;
+        const bg = cfg.bg || 'none';
+        const cls = cfg.className ? ` class="${escapeHtml(cfg.className)}"` : '';
+        const title = cfg.title ? `<title>${escapeHtml(cfg.title)}</title>` : '';
+        const bgRect = bg !== 'none' ? `<rect width="360" height="360" fill="${escapeHtml(bg)}"/>` : '';
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="${escapeHtml(size)}" height="${escapeHtml(size)}"${cls} aria-hidden="${cfg.title ? 'false' : 'true'}">${title}${bgRect}<g fill="none" stroke="${escapeHtml(stroke)}" stroke-width="${escapeHtml(strokeWidth)}" stroke-linecap="square" stroke-linejoin="miter"><path d="M 60 66 L 300 66 L 300 170 L 326 222 L 300 222 L 300 274 L 274 274 L 274 300 L 86 300 L 86 274 L 60 274 L 60 222 L 34 222 L 60 170 Z"/><path d="M 60 118 L 142 118 L 142 210 L 124 222 L 60 222"/><line x1="60" y1="140" x2="120" y2="140"/><path d="M 300 118 L 216 118 L 174 158 L 200 190 L 166 220 L 178 300"/><circle cx="260" cy="146" r="12.5" fill="${escapeHtml(eye)}" stroke="none"/></g></svg>`;
+      }
+
+      function copyLink(id, btnEl) {
+        const cleanBase = location.href.split('#')[0];
+        const url = cleanBase + '#' + encodeURIComponent(id);
+        const done = () => {
+          if (!btnEl) return;
+          const prev = btnEl.textContent;
+          btnEl.textContent = 'Enlace copiado';
+          setTimeout(() => { btnEl.textContent = prev; }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(done).catch(() => { prompt('Enlace de la pieza:', url); });
+        } else {
+          prompt('Enlace de la pieza:', url);
+        }
+      }
+
+      function isReviewOn() {
+        return revOn;
+      }
+
+      function registerSection(id, mod) {
+        if (!id || !mod || typeof mod.render !== 'function') return;
+        registry.set(String(id).toLowerCase(), mod);
+        if (booted && activeSection === String(id).toLowerCase()) {
+          renderActiveSection({ focusAnchor: null });
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         APERTURA ISOLOGO JANO V3 (se dibuja trazo a trazo + acelera a Scroll)
+      -------------------------------------------------------------------- */
+      function emitIntroReady() {
+        introFinished = true;
+        const cbs = introReadyCbs.slice();
+        introReadyCbs = [];
+        cbs.forEach(fn => { try { fn(); } catch (e) {} });
+      }
+
+      function onIntroReady(fn) {
+        if (typeof fn !== 'function') return;
+        if (introFinished) fn();
+        else introReadyCbs.push(fn);
+      }
+
+      function dismissIntro(instant) {
+        const curtain = document.getElementById('introCurtain');
+        const inner = document.getElementById('introInner');
+        if (!curtain) { emitIntroReady(); return; }
+        if (introTl) { try { introTl.kill(); } catch (e) {} introTl = null; }
+        try { sessionStorage.setItem(INTRO_KEY, '1'); } catch (e) {}
+        if (instant || reducedMotion || !window.gsap) {
+          curtain.classList.add('is-hidden');
+          if (window.gsap) {
+            window.gsap.set(curtain, { clearProps: 'transform,opacity,pointerEvents' });
+            if (inner) window.gsap.set(inner, { clearProps: 'transform,opacity' });
+          }
+          emitIntroReady();
+          return;
+        }
+        curtain.style.pointerEvents = 'none';
+        emitIntroReady();
+        introTl = window.gsap.timeline({
+          onComplete: () => {
+            curtain.classList.add('is-hidden');
+            window.gsap.set(curtain, { clearProps: 'transform,opacity,pointerEvents' });
+            if (inner) window.gsap.set(inner, { clearProps: 'transform,opacity' });
+            introTl = null;
+          }
+        });
+        if (inner) introTl.to(inner, { scale: 2.15, opacity: 0, duration: 0.38, ease: 'expo.in' }, 0);
+        introTl.to(curtain, { opacity: 0, duration: 0.34, ease: 'power3.in' }, 0.08);
+      }
+
+      function showIntro(force) {
+        const curtain = document.getElementById('introCurtain');
+        const inner = document.getElementById('introInner');
+        const wordmark = document.getElementById('introWordmark');
+        const sub = document.getElementById('introSub');
+        if (!curtain) { emitIntroReady(); return; }
+        if (introTl) { try { introTl.kill(); } catch (e) {} introTl = null; }
+        if (!force && reducedMotion) {
+          dismissIntro(true);
+          return;
+        }
+        introFinished = false;
+        curtain.classList.remove('is-hidden');
+        curtain.style.pointerEvents = 'auto';
+        try { sessionStorage.setItem(INTRO_KEY, '1'); } catch (e) {}
+
+        if (window.gsap && !reducedMotion) {
+          const strokes = Array.from(curtain.querySelectorAll('.jano-stroke'));
+          const eye = curtain.querySelector('.jano-eye');
+          window.gsap.set(curtain, { opacity: 1, scale: 1 });
+          if (inner) window.gsap.set(inner, { opacity: 1, scale: 1 });
+          if (wordmark) window.gsap.set(wordmark, { opacity: 0, y: 10 });
+          if (sub) window.gsap.set(sub, { opacity: 0, y: 6 });
+          if (eye) window.gsap.set(eye, { scale: 0, opacity: 0, transformOrigin: '260px 146px' });
+
+          strokes.forEach(el => {
+            const len = typeof el.getTotalLength === 'function' ? el.getTotalLength() : 600;
+            el.style.strokeDasharray = String(len);
+            el.style.strokeDashoffset = String(len);
+          });
+
+          introTl = window.gsap.timeline({
+            onComplete: () => {
+              curtain.classList.add('is-hidden');
+              window.gsap.set(curtain, { clearProps: 'transform,opacity,pointerEvents' });
+              if (inner) window.gsap.set(inner, { clearProps: 'transform,opacity' });
+              introTl = null;
+            }
+          });
+
+          /* 1. Trazado constructivo del Jano V3 (0.00s -> 0.82s) */
+          if (strokes[0]) introTl.to(strokes[0], { strokeDashoffset: 0, duration: 0.56, ease: 'power2.inOut' }, 0.04);
+          if (strokes[1]) introTl.to(strokes[1], { strokeDashoffset: 0, duration: 0.34, ease: 'power2.out' }, 0.34);
+          if (strokes[2]) introTl.to(strokes[2], { strokeDashoffset: 0, duration: 0.2, ease: 'power2.out' }, 0.5);
+          if (strokes[3]) introTl.to(strokes[3], { strokeDashoffset: 0, duration: 0.38, ease: 'power2.out' }, 0.42);
+          if (eye) introTl.to(eye, { scale: 1, opacity: 1, duration: 0.18, ease: 'power3.out' }, 0.74);
+
+          /* 2. Firma POSMODERNECES aparece seca */
+          if (wordmark) introTl.to(wordmark, { opacity: 1, y: 0, duration: 0.24, ease: 'power3.out' }, 0.68);
+          if (sub) introTl.to(sub, { opacity: 1, y: 0, duration: 0.2, ease: 'power2.out' }, 0.78);
+
+          /* 3. Aceleración súbita hacia adentro introduciendo Scroll (1.06s -> 1.48s) */
+          introTl.call(() => emitIntroReady(), null, 1.12);
+          if (inner) {
+            introTl.to(inner, { scale: 2.4, opacity: 0, duration: 0.42, ease: 'expo.in' }, 1.06);
+          }
+          introTl.to(curtain, { opacity: 0, duration: 0.34, ease: 'power3.in' }, 1.14);
+        } else {
+          dismissIntro(true);
+        }
+      }
+
+      function replayIntro() {
+        showIntro(true);
+      }
+
+      /* --------------------------------------------------------------------
+         CURSOR AUTOCAD (retícula + pickbox central con contraste adaptativo)
+      -------------------------------------------------------------------- */
+      function initCadCursor() {
+        const el = document.getElementById('v2CadCursor');
+        if (!el) return;
+        const fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        if (!fine) return;
+
+        let active = false;
+        const INTERACTIVE_SEL = 'a, button, [role="button"], summary, input, textarea, select, label, .scr-card, .sec-obr-card, .sec-obr-m-card';
+
+        window.addEventListener('pointermove', e => {
+          if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+          if (reducedMotion) return;
+          if (!active) {
+            active = true;
+            document.documentElement.classList.add('cad-cursor-on');
+          }
+          el.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+          el.classList.add('is-visible');
+          const overInteractive = !!(e.target && e.target.closest && e.target.closest(INTERACTIVE_SEL));
+          el.classList.toggle('is-hover', overInteractive);
+        }, { passive: true });
+
+        window.addEventListener('pointerdown', e => {
+          if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+          el.classList.add('is-drag');
+        }, { passive: true });
+
+        window.addEventListener('pointerup', () => {
+          el.classList.remove('is-drag');
+        }, { passive: true });
+
+        window.addEventListener('pointercancel', () => {
+          el.classList.remove('is-drag');
+        }, { passive: true });
+
+        document.documentElement.addEventListener('mouseleave', () => {
+          el.classList.remove('is-visible', 'is-drag');
+        });
+      }
+
+      /* --------------------------------------------------------------------
+         BUSQUEDA DE ITEMS (items[] y ahoraMuro)
+      -------------------------------------------------------------------- */
+      function getAllAhoraNotes() {
+        const data = getData();
+        if (!data || !Array.isArray(data.ahoraMuro)) return [];
+        const itemsArr = Array.isArray(data.items) ? data.items : [];
+        const out = [];
+        for (let i = 0; i < data.ahoraMuro.length; i++) {
+          const blk = data.ahoraMuro[i];
+          if (!blk || !Array.isArray(blk.titulares)) continue;
+          for (let j = 0; j < blk.titulares.length; j++) {
+            const t = blk.titulares[j];
+            const linked = t.itemId ? itemsArr.find(it => it.id === t.itemId) : null;
+            out.push({
+              id: t.id,
+              itemId: t.itemId || null,
+              num: t.fecha || (linked && linked.num) || '',
+              fecha: t.fecha || '',
+              mes: blk.mes || '',
+              mesSlug: blk.slug || '',
+              cat: 'ahora',
+              catLabel: 'Ahora',
+              eje: t.eje || (linked && linked.eje) || 'IA y tecnología',
+              etiqueta: t.etiqueta || '',
+              estado: t.estado || (linked && linked.estado) || 'maqueta',
+              avisoMaqueta: (t.estado || 'maqueta') === 'maqueta'
+                ? 'Nota en maqueta editorial; cargar desarrollo completo y fuente primaria verificada antes de publicar.'
+                : null,
+              tipo: 'ahora-ia',
+              titulo: t.titulo,
+              subtitulo: (linked && linked.subtitulo) || ((t.etiqueta ? t.etiqueta + ' · ' : '') + (t.fecha || '')),
+              resumen: (linked && linked.resumen) || '',
+              queCambia: t.queCambia || (linked && linked.queCambia) || '',
+              realPct: typeof t.realPct === 'number' ? t.realPct : (linked && typeof linked.realPct === 'number' ? linked.realPct : 50),
+              fuentePrimaria: t.fuentePrimaria || (linked && linked.fuentePrimaria) || 'no informado'
+            });
+          }
+        }
+        return out;
+      }
+
+      function getAllVocesEntries() {
+        const data = getData();
+        if (!data) return [];
+        const out = [];
+        const itemsArr = Array.isArray(data.items) ? data.items : [];
+        itemsArr.filter(it => it.cat === 'voces' && it.tipo === 'entrevista').forEach(it => {
+          const photoSlide = Array.isArray(it.slides) ? it.slides.find(s => s.tipo === 'foto') : null;
+          out.push(Object.assign({}, it, {
+            heroFoto: photoSlide ? photoSlide.src : null,
+            heroCaption: photoSlide ? (photoSlide.credito || photoSlide.alt || '') : '',
+            persona: it.invitado || it.titulo,
+            rolCorto: it.formato || it.subtitulo || ''
+          }));
+        });
+        if (Array.isArray(data.vocesCarrusel)) {
+          data.vocesCarrusel.forEach((v, idx) => {
+            out.push({
+              id: v.id,
+              num: 'V' + String(idx + 1).padStart(2, '0'),
+              cat: 'voces',
+              catLabel: 'Voces',
+              eje: idx % 2 === 0 ? 'Economía y oficio' : 'Construcción',
+              estado: v.estado || 'maqueta',
+              avisoMaqueta: 'Perfil de maqueta UX listo para reemplazar por entrevista grabada con consentimiento de 4 líneas.',
+              tipo: 'entrevista',
+              titulo: v.nombre + ' · ' + v.rol,
+              persona: v.nombre,
+              rolCorto: v.rol,
+              invitado: v.nombre + ' (' + v.rol + ')',
+              formato: 'Entrevista breve · Archivo de voces',
+              heroFoto: v.foto || null,
+              heroCaption: 'Retrato de maqueta UX (reemplazar por registro propio autorizado)',
+              citaDestacada: String(v.cita || '').replace(/^\s*\[Maqueta\s+UX\]\s*/i, '').trim(),
+              bajada: 'Conversación breve del archivo de voces de POSMODERNECES sobre práctica real, honorarios, obra y formación en Buenos Aires. Al cargar el testimonio grabado, aquí se despliega la transcripción editada y verificada.',
+              bloques: [
+                'Contexto de práctica: estructura del estudio, escala de encargos y relación cotidiana con obra y comitentes.',
+                'Herramientas y límites: qué cambió en la mesa de trabajo en los últimos dos años y qué sigue exigiendo criterio presencial.',
+                'Formación y oficio: qué distancia aparece entre el discurso académico y la sostenibilidad económica real.'
+              ],
+              notaProtocolo: 'Consentimiento escrito de 4 líneas previo a grabar (registro, desgrabación asistida con IA, atribución y plazo de retiro). Las citas de maqueta UX se reemplazan 1 a 1 únicamente por testimonios verificados.'
+            });
+          });
+        }
+        return out;
+      }
+
+      function findItemById(id) {
+        const data = getData();
+        if (!data || !id) return null;
+        const ahoraNotes = getAllAhoraNotes();
+        const muroHit = ahoraNotes.find(n => n.id === id || (n.itemId && n.itemId === id));
+        if (muroHit) return muroHit;
+        const vocesAll = getAllVocesEntries();
+        const vozHit = vocesAll.find(v => v.id === id);
+        if (vozHit) return vozHit;
+        if (Array.isArray(data.items)) {
+          const direct = data.items.find(it => it.id === id);
+          if (direct) return direct;
+        }
+        return null;
+      }
+
+      /* --------------------------------------------------------------------
+         NAVEGACIÓN Y MONTAJE DE SECCIONES
+      -------------------------------------------------------------------- */
+      function renderFallbackSection(stage, sectionId, data) {
+        const title = SECTION_TITLES[sectionId] || sectionId;
+        const items = data && Array.isArray(data.items)
+          ? (sectionId === 'inicio' ? data.items.slice(0, 6) : data.items.filter(it => it.cat === sectionId))
+          : [];
+        const muroCount = data && Array.isArray(data.ahoraMuro)
+          ? data.ahoraMuro.reduce((acc, m) => acc + (Array.isArray(m.titulares) ? m.titulares.length : 0), 0)
+          : 0;
+        const extra = sectionId === 'ahora' && muroCount
+          ? ` + ${muroCount} titulares en ahoraMuro.`
+          : '.';
+
+        stage.className = 'v2-stage';
+        stage.innerHTML = `
+          <div class="v2-placeholder">
+            <h1>${escapeHtml(title)}</h1>
+            <p>Núcleo Web v2 operativo. El módulo de sección <strong>./v2/sec_${escapeHtml(sectionId === 'voces' || sectionId === 'tesis' ? 'voces_tesis' : sectionId)}.js</strong> todavía no está montado en esta ola (${items.length} fichas disponibles en datos_web.js${escapeHtml(extra)}).</p>
+            ${items.length ? `<div class="v2-placeholder-list">${items.map(it => `
+              <div class="v2-placeholder-row">
+                <span><strong>${escapeHtml(it.num || '')}</strong> · ${escapeHtml(it.titulo)}</span>
+                <button type="button" class="v2-btn" data-open-item="${escapeHtml(it.id)}">Abrir ficha</button>
+              </div>`).join('')}</div>` : ''}
+          </div>
+        `;
+        stage.querySelectorAll('[data-open-item]').forEach(btn => {
+          btn.addEventListener('click', () => openModal(btn.getAttribute('data-open-item'), 0));
+        });
+      }
+
+      function mountSectionNow(stage, data, opts) {
+        if (currentMountedMod && typeof currentMountedMod.unmount === 'function') {
+          try { currentMountedMod.unmount(); } catch (e) {}
+        }
+        currentMountedMod = null;
+        if (window.ScrollTrigger) {
+          try { window.ScrollTrigger.getAll().forEach(st => st.kill()); } catch (e) {}
+        }
+
+        document.body.setAttribute('data-section', activeSection);
+        document.title = `POSMODERNECES · ${SECTION_TITLES[activeSection] || 'Web v2'}`;
+        syncLenisForSection();
+
+        if (lenis && sectionWantsLenis) {
+          try { lenis.scrollTo(0, { immediate: true }); } catch (e) {}
+        } else {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+
+        document.querySelectorAll('#v2NavPills .v2-nav-item').forEach(btn => {
+          const isAct = btn.getAttribute('data-section') === activeSection;
+          btn.classList.toggle('is-active', isAct);
+          if (isAct) btn.setAttribute('aria-current', 'page');
+          else btn.removeAttribute('aria-current');
+        });
+
+        stage.innerHTML = '';
+        stage.className = activeSection === 'nosotros' ? 'v2-stage-bleed' : 'v2-stage';
+
+        if (!data) {
+          stage.className = 'v2-stage';
+          stage.innerHTML = '<div class="v2-placeholder"><h1>Datos no cargados</h1><p>No se pudo leer <strong>./datos_web.js</strong> en esta carpeta. Verificá que el archivo exista junto a este HTML.</p></div>';
+          return;
+        }
+
+        const mod = registry.get(activeSection);
+        if (mod && typeof mod.render === 'function') {
+          const out = mod.render(stage, data);
+          if (typeof out === 'string') {
+            stage.innerHTML = out;
+          }
+          if (typeof mod.mount === 'function') {
+            mod.mount(stage, data);
+          }
+          currentMountedMod = mod;
+          requestAnimationFrame(() => refreshMotion());
+        } else {
+          renderFallbackSection(stage, activeSection, data);
+        }
+
+        announce(`Sección ${SECTION_TITLES[activeSection] || activeSection}`);
+
+        if (opts && opts.focusAnchor) {
+          const target = stage.querySelector('#' + CSS.escape(opts.focusAnchor)) || stage.querySelector(`[data-anchor="${opts.focusAnchor}"]`);
+          if (target) {
+            setTimeout(() => scrollToTarget(target, { offset: -74, duration: 1.0 }), 110);
+          }
+        }
+      }
+
+      function renderActiveSection(opts) {
+        const stage = document.getElementById('v2Stage');
+        const data = getData();
+        if (!stage) return;
+
+        const animate = !!(opts && opts.animate && !reducedMotion && window.gsap);
+        const isScrollView = activeSection === 'scroll';
+
+        if (window.gsap) window.gsap.killTweensOf(stage);
+
+        if (!animate) {
+          mountSectionNow(stage, data, opts);
+          if (window.gsap) window.gsap.set(stage, { clearProps: 'transform,opacity' });
+          isTransitioning = false;
+          return;
+        }
+
+        isTransitioning = true;
+        const outVars = {
+          opacity: 0,
+          duration: 0.14,
+          ease: 'power2.in',
+          onComplete: () => {
+            mountSectionNow(stage, data, opts);
+            const fromVars = { opacity: 0 };
+            const toVars = {
+              opacity: 1,
+              duration: 0.28,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+              onComplete: () => { isTransitioning = false; }
+            };
+            if (!isScrollView) {
+              fromVars.y = 10;
+              toVars.y = 0;
+            }
+            window.gsap.fromTo(stage, fromVars, toVars);
+          }
+        };
+        if (document.body.getAttribute('data-section') !== 'scroll') {
+          outVars.y = -8;
+        }
+        window.gsap.to(stage, outVars);
+      }
+
+      function go(sectionId, opts) {
+        const o = opts || {};
+        let norm = String(sectionId || 'scroll').toLowerCase();
+        if (norm === 'inicio') norm = 'scroll';
+        const target = SECTIONS.includes(norm) ? norm : 'scroll';
+
+        if (isTransitioning && !o.force) return;
+        if (!o.keepModal) closeModal(true);
+
+        const hadMounted = Boolean(currentMountedMod);
+        const changed = target !== activeSection || o.force || !hadMounted;
+        activeSection = target;
+
+        if (changed) {
+          renderActiveSection({
+            focusAnchor: o.focusAnchor || null,
+            animate: hadMounted && !o.immediate
+          });
+        } else if (o.focusAnchor) {
+          const stage = document.getElementById('v2Stage');
+          const el = stage && (stage.querySelector('#' + CSS.escape(o.focusAnchor)) || stage.querySelector(`[data-anchor="${o.focusAnchor}"]`));
+          if (el) scrollToTarget(el, { offset: -74, duration: 1.0 });
+        }
+
+        if (o.updateHash !== false) {
+          const desired = '#' + target;
+          if (location.hash !== desired) {
+            try { history.replaceState(null, '', desired); } catch (e) {}
+          }
+        }
+
+        if (o.scrollTop !== false && !o.focusAnchor && !changed) {
+          scrollToTarget(0, { immediate: true });
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         MODAL FICHA v1.0 COMPARTIDO (LUPA 2X + TABLA + DERECHO A RÉPLICA)
+      -------------------------------------------------------------------- */
+      function renderSlideInner(slide) {
+        if (!slide) return '';
+        let media = '';
+        if (slide.tipo === 'svg' && slide.svg) {
+          media = slide.svg;
+        } else if (slide.src) {
+          media = `<img src="${escapeHtml(slide.src)}" alt="${escapeHtml(slide.alt || '')}" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.opacity='0'" />`;
+        }
+        const iaBadge = slide.etiquetaIA
+          ? `<span class="v2-ia-caption">${escapeHtml(slide.etiquetaIA)}</span>`
+          : '';
+        return media + iaBadge;
+      }
+
+      function setBackgroundInert(state) {
+        ['v2Topbar', 'v2Main'].forEach(id => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          if ('inert' in el) el.inert = !!state;
+          if (state) el.setAttribute('aria-hidden', 'true');
+          else el.removeAttribute('aria-hidden');
+        });
+      }
+
+      function getFocusable(rootEl) {
+        if (!rootEl) return [];
+        return Array.from(rootEl.querySelectorAll(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )).filter(el => el.offsetParent !== null || el === document.activeElement);
+      }
+
+      function formatSpecVal(val) {
+        if (val == null || val === '' || String(val).trim().toLowerCase() === 'no informado') {
+          return '<span class="v2-uninformed">no informado</span>';
+        }
+        return escapeHtml(val);
+      }
+
+      function formatCosto(costo) {
+        if (!costo || costo === 'no informado') return formatSpecVal('no informado');
+        if (typeof costo === 'string') return formatSpecVal(costo);
+        if (String(costo.monto || '').trim().toLowerCase() === 'no informado') return formatSpecVal('no informado');
+        const parts = [];
+        if (costo.moneda) parts.push(costo.moneda);
+        if (costo.monto) parts.push(costo.monto);
+        const meta = [];
+        if (costo.fecha) meta.push(costo.fecha);
+        if (costo.tipoCambio) meta.push(costo.tipoCambio);
+        return escapeHtml(parts.join(' ')) + (meta.length ? ` (${escapeHtml(meta.join(' · '))})` : '');
+      }
+
+      function formatObjNote(val) {
+        if (!val || val === 'no informado') return formatSpecVal('no informado');
+        if (typeof val === 'string') return formatSpecVal(val);
+        return formatSpecVal(val.nota || val.texto || 'no informado');
+      }
+
+      function formatFuentes(val) {
+        if (!val || val === 'no informado') return formatSpecVal('no informado');
+        if (typeof val === 'string') return formatSpecVal(val);
+        if (Array.isArray(val)) {
+          if (!val.length) return formatSpecVal('no informado');
+          return val.map(f => typeof f === 'string' ? escapeHtml(f) : `${escapeHtml(f.nombre)}${f.tipo ? ' (' + escapeHtml(f.tipo) + ')' : ''}`).join(' · ');
+        }
+        return formatSpecVal(String(val));
+      }
+
+      function openModal(itemOrId, slideIdx) {
+        if (revOn) return;
+        const item = typeof itemOrId === 'string' ? findItemById(itemOrId) : itemOrId;
+        if (!item) return;
+
+        const modalBg = document.getElementById('v2ModalBg');
+        const modalBox = document.getElementById('v2ModalBox');
+        const mMeta = document.getElementById('v2ModalMeta');
+        const mTitle = document.getElementById('v2ModalTitle');
+        const mBody = document.getElementById('v2ModalBody');
+        const mCopyLink = document.getElementById('v2ModalCopyLink');
+        if (!modalBg || !mBody) return;
+
+        if (activeLoupeStop) { try { activeLoupeStop(); } catch (e) {} activeLoupeStop = null; }
+        if (window.gsap && modalBox) window.gsap.killTweensOf(modalBox);
+        isClosingModal = false;
+
+        const wasOpen = modalBg.classList.contains('open');
+        const isObraFs = item.tipo === 'obra';
+        const isAhoraFs = item.tipo === 'ahora-ia';
+        const isVocesFs = item.tipo === 'entrevista';
+        const isFull = isObraFs || isAhoraFs || isVocesFs;
+        const isIntraNav = wasOpen && modalBg.classList.contains('is-fullscreen') && isFull;
+
+        if (!wasOpen) {
+          prevFocusEl = document.activeElement;
+        }
+
+        modalBg.classList.toggle('is-fullscreen', isFull);
+        if (modalBox) modalBox.classList.toggle('is-fullscreen', isFull);
+
+        currentModalItem = item;
+        currentModalIdx = typeof slideIdx === 'number' && slideIdx >= 0 ? slideIdx : 0;
+
+        const metaBits = isAhoraFs
+          ? ['Ahora', item.fecha || '', item.eje || '', item.etiqueta || ''].filter(Boolean)
+          : (isVocesFs
+            ? ['Voces', item.eje || '', item.persona || item.invitado || ''].filter(Boolean)
+            : [item.catLabel || item.cat || '', item.eje || '', item.num ? 'Nº ' + item.num : ''].filter(Boolean));
+        mMeta.textContent = metaBits.join(' · ');
+        mTitle.textContent = item.titulo || '';
+        mCopyLink.onclick = () => {
+          if (window.POSMO_AUDIO) window.POSMO_AUDIO.click();
+          copyLink(item.id, mCopyLink);
+        };
+
+        const slides = Array.isArray(item.slides) ? item.slides : [];
+        let galleryHtml = '';
+        if (slides.length) {
+          if (currentModalIdx >= slides.length) currentModalIdx = 0;
+          galleryHtml = `
+            <div class="v2-gallery" id="v2Gallery">
+              <div class="v2-gallery-track" id="v2GalleryTrack">
+                ${slides.map((s, k) => `<div class="v2-gallery-slide ${k === currentModalIdx ? 'is-current' : ''}">${renderSlideInner(s)}</div>`).join('')}
+              </div>
+              ${slides.length > 1 ? `
+                <div class="v2-slide-nav">
+                  <button type="button" class="v2-slide-arrow" id="v2SlidePrev" aria-label="Lámina anterior">&larr;</button>
+                  <button type="button" class="v2-slide-arrow" id="v2SlideNext" aria-label="Lámina siguiente">&rarr;</button>
+                </div>
+                <div class="v2-slide-dots" id="v2SlideDots">${slides.map((_, k) => `<span class="v2-slide-dot ${k === currentModalIdx ? 'on' : ''}"></span>`).join('')}</div>
+              ` : ''}
+            </div>
+            <div class="v2-gallery-bar">
+              <span id="v2GalleryCaption"></span>
+              <button type="button" class="v2-btn" id="v2LoupeBtn" aria-pressed="false">Lupa 2x</button>
+            </div>
+          `;
+        }
+
+        let html = '';
+        if (isObraFs) {
+          const ft = item.fichaTecnica || {};
+          const cmpItem = findItemById('obra-comparador-memoria');
+          const cmpCases = (cmpItem && Array.isArray(cmpItem.casos)) ? cmpItem.casos : [];
+          let defaultCaseIdx = 0;
+          if (/tigre|madera/i.test(item.id || '')) defaultCaseIdx = Math.min(1, cmpCases.length - 1);
+          else if (/barracas|galpon/i.test(item.id || '')) defaultCaseIdx = Math.min(2, cmpCases.length - 1);
+
+          let infoHtml = '';
+          if (item.estado === 'maqueta') {
+            const rawAviso = item.avisoMaqueta || 'Contenido de maqueta pendiente de verificación final.';
+            const cleanAviso = String(rawAviso).replace(/^MAQUETA\s*[·:\-—]?\s*/i, '');
+            infoHtml += `<div class="v2-banner v2-banner-maqueta"><strong>MAQUETA:</strong> ${escapeHtml(cleanAviso)}</div>`;
+          }
+          if (item.conflictoVinculo) {
+            const cleanConf = String(item.conflictoVinculo.texto || '').replace(/^Declaraci[oó]n de v[ií]nculo\s*:?\s*/i, '');
+            infoHtml += `<div class="v2-banner v2-banner-conflicto"><strong>Declaración de vínculo editorial:</strong> ${escapeHtml(cleanConf)}${item.conflictoVinculo.revisorEdicion ? `<br><strong>Revisión de edición:</strong> ${escapeHtml(item.conflictoVinculo.revisorEdicion)}` : ''}</div>`;
+          }
+          infoHtml += `<h1 class="v2-obra-fs-title">${escapeHtml(item.titulo || '')}</h1>`;
+          infoHtml += `<p class="v2-modal-subline"><strong>Estudio:</strong> ${escapeHtml(item.estudio || 'no informado')} · <strong>Fotografía:</strong> ${escapeHtml(item.fotografia || 'no informado')}</p>`;
+          infoHtml += `<p class="v2-modal-lead"><strong>Lectura POSMODERNECES:</strong> ${escapeHtml(item.lecturaEditorial || '')}</p>`;
+          infoHtml += `
+            <dl class="v2-spec-grid">
+              <div class="v2-spec-row"><dt class="v2-spec-term">Superficie</dt><dd class="v2-spec-val">${formatSpecVal(ft.superficie)}</dd></div>
+              <div class="v2-spec-row"><dt class="v2-spec-term">Costo (moneda / fecha / TC)</dt><dd class="v2-spec-val">${formatCosto(ft.costo)}</dd></div>
+              <div class="v2-spec-row"><dt class="v2-spec-term">Constructor</dt><dd class="v2-spec-val">${formatSpecVal(ft.constructor)}</dd></div>
+              <div class="v2-spec-row"><dt class="v2-spec-term">Visita a obra</dt><dd class="v2-spec-val">${formatObjNote(ft.visita)}</dd></div>
+              <div class="v2-spec-row"><dt class="v2-spec-term">Usuarios</dt><dd class="v2-spec-val">${formatObjNote(ft.usuarios)}</dd></div>
+              <div class="v2-spec-row"><dt class="v2-spec-term">Fuente externa</dt><dd class="v2-spec-val">${formatFuentes(ft.fuenteExterna)}</dd></div>
+            </dl>
+          `;
+          if (cmpCases.length) {
+            const curCase = cmpCases[defaultCaseIdx] || cmpCases[0];
+            infoHtml += `
+              <div class="v2-obra-cmp" id="v2ObraCmp" data-default-case="${defaultCaseIdx}">
+                <div class="v2-obra-cmp-head">
+                  <div>
+                    <div class="v2-obra-cmp-title">Memoria de prensa vs. Lectura POSMODERNECES</div>
+                    <div class="v2-obra-cmp-sub">Ejemplos del criterio editorial v1.0 · Deslizá para contrastar</div>
+                  </div>
+                  <div class="v2-obra-cmp-tabs">
+                    ${cmpCases.map((c, ci) => `<button type="button" class="v2-obra-cmp-tab ${ci === defaultCaseIdx ? 'is-active' : ''}" data-cmp-idx="${ci}">${escapeHtml(c.etiqueta || ('Caso ' + (ci + 1)))}</button>`).join('')}
+                  </div>
+                </div>
+                <div class="v2-obra-cmp-stage" id="v2ObraCmpStage" style="--split:85%;">
+                  <div class="v2-obra-cmp-layer v2-obra-cmp-posmo">
+                    <span class="v2-obra-cmp-kicker">Lectura POSMODERNECES</span>
+                    <p class="v2-obra-cmp-quote" id="v2CmpPosmo">${escapeHtml(curCase.lecturaPosmo || '')}</p>
+                    <span class="v2-obra-cmp-kicker" style="opacity:0.7;">Dato verificable</span>
+                  </div>
+                  <div class="v2-obra-cmp-layer v2-obra-cmp-prensa">
+                    <span class="v2-obra-cmp-kicker">Memoria de prensa</span>
+                    <p class="v2-obra-cmp-quote" id="v2CmpPrensa">“${escapeHtml(curCase.prensa || '')}”</p>
+                    <span class="v2-obra-cmp-kicker" style="opacity:0.7;">Comunicado habitual</span>
+                  </div>
+                  <div class="v2-obra-cmp-line" aria-hidden="true"><div class="v2-obra-cmp-knob">&harr;</div></div>
+                  <input type="range" class="v2-obra-cmp-range" id="v2CmpRange" min="10" max="90" value="85" aria-label="Deslizar comparador entre Memoria de prensa y Lectura POSMODERNECES" />
+                </div>
+                <div class="v2-obra-cmp-foot">
+                  <span id="v2CmpDato">${escapeHtml(curCase.datoVerificable || '')}</span>
+                </div>
+              </div>
+            `;
+          }
+          if (item.derechoAReplica) {
+            infoHtml += `
+              <div class="v2-replica-box">
+                <strong>Derecho a réplica (${escapeHtml(item.derechoAReplica.estado || 'abierto')})</strong>
+                <div>${escapeHtml(item.derechoAReplica.notaProtocolo || '')}</div>
+                ${item.derechoAReplica.replicaEstudio ? `<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--hairline);"><strong>Réplica publicada (${escapeHtml(item.derechoAReplica.replicaEstudio.fecha || '')}):</strong> ${escapeHtml(item.derechoAReplica.replicaEstudio.texto || '')}</div>` : ''}
+              </div>
+            `;
+          }
+
+          const thumbsHtml = slides.length > 1 ? `
+            <div class="v2-obra-fs-thumbs" id="v2ObraThumbs">
+              ${slides.map((s, k) => `<button type="button" class="v2-obra-fs-thumb ${k === currentModalIdx ? 'is-active' : ''}" data-thumb-idx="${k}">0${k + 1} · ${escapeHtml(s.etiquetaCorta || (s.tipo === 'svg' ? 'Esquema' : (k === 0 ? 'Exterior' : (k === 1 ? 'Interior' : 'Registro'))))}</button>`).join('')}
+            </div>
+          ` : '';
+
+          html = `
+            <div class="v2-obra-fs-grid">
+              <div class="v2-obra-fs-media">${galleryHtml}${thumbsHtml}</div>
+              <div class="v2-obra-fs-info" data-lenis-prevent>${infoHtml}</div>
+            </div>
+          `;
+        } else {
+          if (item.estado === 'maqueta') {
+            const rawAviso = item.avisoMaqueta || 'Contenido de maqueta pendiente de verificación final.';
+            const cleanAviso = String(rawAviso).replace(/^MAQUETA\s*[·:\-—]?\s*/i, '');
+            html += `<div class="v2-banner v2-banner-maqueta"><strong>MAQUETA:</strong> ${escapeHtml(cleanAviso)}</div>`;
+          }
+          if (item.conflictoVinculo) {
+            const cleanConf = String(item.conflictoVinculo.texto || '').replace(/^Declaraci[oó]n de v[ií]nculo\s*:?\s*/i, '');
+            html += `<div class="v2-banner v2-banner-conflicto"><strong>Declaración de vínculo editorial:</strong> ${escapeHtml(cleanConf)}${item.conflictoVinculo.revisorEdicion ? `<br><strong>Revisión de edición:</strong> ${escapeHtml(item.conflictoVinculo.revisorEdicion)}` : ''}</div>`;
+          }
+          html += galleryHtml;
+        }
+
+        if (isObraFs) {
+          /* Contenido completo de obra ya armado en v2-obra-fs-grid */
+        } else if (isAhoraFs) {
+          const allNotes = getAllAhoraNotes();
+          const curNoteIdx = allNotes.findIndex(n => n.id === item.id);
+          const prevNote = curNoteIdx > 0 ? allNotes[curNoteIdx - 1] : null;
+          const nextNote = curNoteIdx >= 0 && curNoteIdx < allNotes.length - 1 ? allNotes[curNoteIdx + 1] : null;
+          const sameMonth = item.mesSlug
+            ? allNotes.filter(n => n.mesSlug === item.mesSlug && n.id !== item.id)
+            : [];
+
+          let savedVotes = {};
+          try { savedVotes = JSON.parse(localStorage.getItem('posmo_v2_ahora_votos_v1') || '{}') || {}; } catch (e) { savedVotes = {}; }
+          const curVote = savedVotes[item.id] || null;
+          const basePct = typeof item.realPct === 'number' ? Math.max(0, Math.min(100, item.realPct)) : 50;
+          const calcPct = (v) => {
+            if (!v) return basePct;
+            const b = (basePct / 100) * 20;
+            return Math.round(((b + (v === 'real' ? 1 : 0)) / 21) * 100);
+          };
+          const realPct = calcPct(curVote);
+          const humoPct = 100 - realPct;
+
+          const maqBanner = item.estado === 'maqueta'
+            ? `<div class="v2-banner v2-banner-maqueta"><strong>MAQUETA:</strong> ${escapeHtml(String(item.avisoMaqueta || 'Nota en preparación; verificar fuente primaria antes de publicar.').replace(/^MAQUETA\s*[·:\-—]?\s*/i, ''))}</div>`
+            : '';
+
+          const resumenBlock = item.resumen && item.resumen !== item.queCambia
+            ? `<p class="v2-modal-lead">${escapeHtml(item.resumen)}</p>`
+            : '';
+
+          const posLabel = curNoteIdx >= 0
+            ? `Nota ${String(curNoteIdx + 1).padStart(2, '0')} / ${String(allNotes.length).padStart(2, '0')}`
+            : 'Nota de archivo';
+
+          html = `
+            <div class="v2-ahora-fs-grid">
+              <article class="v2-ahora-fs-article${resumenBlock ? '' : ' is-compact'}" data-lenis-prevent>
+                <div class="v2-ahora-fs-kicker">
+                  <span>${escapeHtml(item.mes || 'Archivo Ahora')}</span>
+                  <span>${escapeHtml(posLabel)}</span>
+                </div>
+                ${maqBanner}
+                <h1 class="v2-ahora-fs-title">${escapeHtml(item.titulo || '')}</h1>
+                ${resumenBlock}
+
+                <div class="v2-ahora-fs-section">
+                  <div class="v2-ahora-fs-label">Lectura e interpretación POSMODERNECES · Qué cambia en la mesa de trabajo</div>
+                  <p class="v2-ahora-fs-body">${escapeHtml(item.queCambia || '')}</p>
+                </div>
+
+                <div class="v2-ahora-fs-source">
+                  <div class="v2-ahora-fs-label">Fuente primaria verificable</div>
+                  <p class="v2-ahora-fs-source-text">${formatSpecVal(item.fuentePrimaria)}</p>
+                </div>
+
+                <nav class="v2-ahora-fs-nav" aria-label="Navegación entre notas">
+                  ${prevNote
+                    ? `<button type="button" class="v2-ahora-fs-navbtn" data-aho-jump="${escapeHtml(prevNote.id)}"><span class="v2-ahora-fs-navdir">&larr; Anterior</span><span class="v2-ahora-fs-navtit">${escapeHtml(prevNote.titulo)}</span></button>`
+                    : `<div class="v2-ahora-fs-navbtn is-disabled"><span class="v2-ahora-fs-navdir">&larr; Inicio del archivo</span></div>`}
+                  ${nextNote
+                    ? `<button type="button" class="v2-ahora-fs-navbtn is-right" data-aho-jump="${escapeHtml(nextNote.id)}"><span class="v2-ahora-fs-navdir">Siguiente &rarr;</span><span class="v2-ahora-fs-navtit">${escapeHtml(nextNote.titulo)}</span></button>`
+                    : `<div class="v2-ahora-fs-navbtn is-right is-disabled"><span class="v2-ahora-fs-navdir">Fin del archivo &rarr;</span></div>`}
+                </nav>
+              </article>
+
+              <aside class="v2-ahora-fs-side" data-lenis-prevent>
+                <div class="v2-ahora-fs-sideblock">
+                  <div class="v2-ahora-fs-label">Ficha de registro</div>
+                  <dl class="v2-spec-grid v2-ahora-fs-specs">
+                    <div class="v2-spec-row"><dt class="v2-spec-term">Fecha</dt><dd class="v2-spec-val">${formatSpecVal(item.fecha)}</dd></div>
+                    <div class="v2-spec-row"><dt class="v2-spec-term">Eje</dt><dd class="v2-spec-val">${formatSpecVal(item.eje)}</dd></div>
+                    <div class="v2-spec-row"><dt class="v2-spec-term">Tema</dt><dd class="v2-spec-val">${formatSpecVal(item.etiqueta || 'Coyuntura')}</dd></div>
+                  </dl>
+                </div>
+
+                <div class="v2-ahora-fs-sideblock" id="v2AhoraThermo">
+                  <div class="v2-ahora-fs-label">Termómetro IA · Criterio de estudio</div>
+                  <div class="v2-ahora-thermo-nums">
+                    <strong id="v2AhoRealTxt">${realPct}% cambio real</strong>
+                    <span id="v2AhoHumoTxt">${humoPct}% puro humo</span>
+                  </div>
+                  <div class="v2-ahora-bar" role="img" aria-label="${realPct}% cambio real frente a ${humoPct}% puro humo">
+                    <span class="v2-ahora-bar-real" id="v2AhoBarReal" style="transform:scaleX(${(realPct / 100).toFixed(3)});"></span>
+                    <span class="v2-ahora-bar-humo"></span>
+                  </div>
+                  <div class="v2-ahora-vote-seg" role="group" aria-label="Votar en el termómetro">
+                    <button type="button" class="v2-ahora-vote-btn ${curVote === 'real' ? 'is-voted' : ''}" data-aho-fsvote="real" aria-pressed="${curVote === 'real' ? 'true' : 'false'}">Cambio real</button>
+                    <button type="button" class="v2-ahora-vote-btn ${curVote === 'humo' ? 'is-voted' : ''}" data-aho-fsvote="humo" aria-pressed="${curVote === 'humo' ? 'true' : 'false'}">Puro humo</button>
+                  </div>
+                  <div class="v2-ahora-vote-msg" id="v2AhoVoteMsg">${curVote === 'real' ? 'Tu voto guardado: Cambio real.' : (curVote === 'humo' ? 'Tu voto guardado: Puro humo.' : 'Votá según tu práctica diaria.')}</div>
+                </div>
+
+                ${sameMonth.length ? `
+                  <div class="v2-ahora-fs-sideblock">
+                    <div class="v2-ahora-fs-label">Más en ${escapeHtml(item.mes)}</div>
+                    <div class="v2-ahora-more-list">
+                      ${sameMonth.map(n => `
+                        <button type="button" class="v2-ahora-more-item" data-aho-jump="${escapeHtml(n.id)}">
+                          <span class="v2-ahora-more-date">${escapeHtml(String(n.fecha || '').slice(0, 5))}</span>
+                          <span class="v2-ahora-more-title">${escapeHtml(n.titulo)}</span>
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+              </aside>
+            </div>
+          `;
+        } else if (isVocesFs) {
+          const allVoces = getAllVocesEntries();
+          const otherVoces = allVoces.filter(v => v.id !== item.id).slice(0, 3);
+          const photoSrc = item.heroFoto || (Array.isArray(item.slides) && item.slides.find(s => s.tipo === 'foto') ? item.slides.find(s => s.tipo === 'foto').src : null);
+          const photoCap = item.heroCaption || (Array.isArray(item.slides) && item.slides.find(s => s.tipo === 'foto') ? item.slides.find(s => s.tipo === 'foto').credito : '');
+
+          const maqBanner = item.estado === 'maqueta'
+            ? `<div class="v2-voc-fs-banner"><strong>MAQUETA:</strong> ${escapeHtml(String(item.avisoMaqueta || 'Entrevista en preparación.').replace(/^MAQUETA\s*[·:\-—]?\s*/i, ''))}</div>`
+            : '';
+
+          const conflictBanner = item.conflictoVinculo
+            ? `<div class="v2-voc-fs-banner v2-voc-fs-banner-strong"><strong>Declaración de vínculo editorial:</strong> ${escapeHtml(String(item.conflictoVinculo.texto || '').replace(/^Declaraci[oó]n de v[ií]nculo\s*:?\s*/i, ''))}${item.conflictoVinculo.revisorEdicion ? `<br><strong>Revisión de edición:</strong> ${escapeHtml(item.conflictoVinculo.revisorEdicion)}` : ''}</div>`
+            : '';
+
+          const quoteHtml = item.citaDestacada
+            ? `<blockquote class="v2-voc-fs-quote">${escapeHtml(item.citaDestacada)}</blockquote>`
+            : '';
+
+          const blocksHtml = Array.isArray(item.bloques) && item.bloques.length
+            ? `<div class="v2-voc-fs-acts">${item.bloques.map((b, idx) => `
+                <div class="v2-voc-fs-act">
+                  <span class="v2-voc-fs-act-num">${String(idx + 1).padStart(2, '0')}</span>
+                  <p>${escapeHtml(b)}</p>
+                </div>
+              `).join('')}</div>`
+            : '';
+
+          const rawTitle = String(item.titulo || '');
+          const rawInv = String(item.invitado || item.persona || '');
+          const rawFmt = String(item.formato || '');
+          const bylineParts = [];
+          if (rawInv && rawTitle.toLowerCase().indexOf(rawInv.toLowerCase().split('(')[0].trim()) === -1) {
+            bylineParts.push(rawInv.toUpperCase());
+          }
+          if (rawFmt && rawTitle.toLowerCase().indexOf(rawFmt.toLowerCase().split('·')[0].trim()) === -1) {
+            bylineParts.push(rawFmt.toUpperCase());
+          }
+          if (!bylineParts.length && rawFmt) bylineParts.push(rawFmt.toUpperCase());
+
+          html = `
+            <div class="v2-voc-fs-scroll" id="v2VocFsScroll" data-lenis-prevent>
+              <article class="v2-voc-fs-sheet">
+                <header class="v2-voc-fs-head" data-voc-fs-anim>
+                  <h1 class="v2-voc-fs-title">${escapeHtml(rawTitle)}</h1>
+                  <div class="v2-voc-fs-byline">${escapeHtml(bylineParts.join(' · '))}</div>
+                  ${maqBanner}
+                  ${conflictBanner}
+                </header>
+
+                ${photoSrc ? `
+                  <figure class="v2-voc-fs-figure" data-voc-fs-anim>
+                    <img src="${escapeHtml(photoSrc)}" alt="${escapeHtml(rawTitle)}" referrerpolicy="no-referrer" onerror="this.style.opacity='0'" />
+                    ${photoCap ? `<figcaption>${escapeHtml(photoCap)}</figcaption>` : ''}
+                  </figure>
+                ` : ''}
+
+                <div class="v2-voc-fs-body" data-voc-fs-anim>
+                  ${quoteHtml}
+                  ${item.bajada ? `<p class="v2-voc-fs-lead">${escapeHtml(item.bajada)}</p>` : ''}
+                  ${blocksHtml}
+                </div>
+
+                <section class="v2-voc-fs-refs" aria-label="Ficha y protocolo editorial">
+                  <h2 class="v2-voc-fs-subhead">Ficha y protocolo</h2>
+                  <div class="v2-voc-fs-refs-grid">
+                    <div>
+                      <p><strong>Formato:</strong> ${escapeHtml(item.formato || 'Entrevista editorial')}</p>
+                      <p><strong>Eje:</strong> ${escapeHtml(item.eje || 'Oficio')}</p>
+                      <p><strong>Estado:</strong> ${item.estado === 'maqueta' ? 'Maqueta en preparación' : 'Publicado y verificado'}</p>
+                    </div>
+                    <div>
+                      <p>${escapeHtml(item.notaProtocolo || 'Consentimiento escrito de 4 líneas previo a grabar. El entrevistado verifica errores de hecho; la edición editorial corre por cuenta de POSMODERNECES.')}</p>
+                    </div>
+                  </div>
+                </section>
+
+                ${otherVoces.length ? `
+                  <section class="v2-voc-fs-more" aria-label="Otras voces">
+                    <h2 class="v2-voc-fs-subhead">Otras voces</h2>
+                    <div class="v2-voc-fs-more-grid">
+                      ${otherVoces.map(ov => `
+                        <button type="button" class="v2-voc-fs-more-card" data-voc-jump="${escapeHtml(ov.id)}">
+                          <span class="v2-voc-fs-more-kicker">${escapeHtml((ov.persona || ov.titulo).toUpperCase())}</span>
+                          <span class="v2-voc-fs-more-title">${escapeHtml(ov.citaDestacada || ov.titulo)}</span>
+                          <span class="v2-voc-fs-more-cta">Abrir entrevista &rarr;</span>
+                        </button>
+                      `).join('')}
+                    </div>
+                  </section>
+                ` : ''}
+
+                <div class="v2-voc-fs-back-wrap">
+                  <button type="button" class="v2-voc-fs-back-btn" id="v2VocFsBack">&larr; Volver a Voces</button>
+                </div>
+              </article>
+            </div>
+          `;
+        } else if (item.tipo === 'tesis-articulo') {
+          html += `<p class="v2-modal-lead">${escapeHtml(item.resumen || '')}</p>`;
+          if (item.puntoClave) {
+            html += `<div class="v2-replica-box" style="margin-top:0;margin-bottom:14px;"><strong>Punto clave</strong><div>${escapeHtml(item.puntoClave)}</div></div>`;
+          }
+          if (Array.isArray(item.preguntasClave) && item.preguntasClave.length) {
+            html += `<div class="v2-blocks-list">${item.preguntasClave.map((q, i) => `<div class="v2-blocks-item"><strong>Pregunta 0${i + 1}:</strong> ${escapeHtml(q)}</div>`).join('')}</div>`;
+          }
+          if (item.fuenteEstado) {
+            html += `<div class="v2-modal-note">${escapeHtml(item.fuenteEstado)}</div>`;
+          }
+        } else if (item.tipo === 'ahora-ia') {
+          /* Renderizado en pantalla completa arriba (isAhoraFs) */
+        } else {
+          if (item.subtitulo) html += `<p class="v2-modal-subline">${escapeHtml(item.subtitulo)}</p>`;
+          if (item.descripcion || item.bajada) {
+            html += `<p class="v2-modal-lead">${escapeHtml(item.descripcion || item.bajada)}</p>`;
+          }
+          if (Array.isArray(item.parrafos) && item.parrafos.length) {
+            html += item.parrafos.map(p => `<p style="margin-bottom:10px;max-width:64ch;">${escapeHtml(p)}</p>`).join('');
+          }
+        }
+
+        mBody.innerHTML = html;
+
+        if (slides.length && !isVocesFs) {
+          const gallery = document.getElementById('v2Gallery');
+          const track = document.getElementById('v2GalleryTrack');
+          const slideEls = Array.from(track.querySelectorAll('.v2-gallery-slide'));
+          const dotEls = Array.from(document.querySelectorAll('#v2SlideDots .v2-slide-dot'));
+          const caption = document.getElementById('v2GalleryCaption');
+          const loupeBtn = document.getElementById('v2LoupeBtn');
+          let loupeOn = false;
+          let loupeRaf = 0;
+          let loupeTargetX = 50;
+          let loupeTargetY = 50;
+          let loupeCurX = 50;
+          let loupeCurY = 50;
+
+          function stopLoupeLoop() {
+            if (loupeRaf) {
+              cancelAnimationFrame(loupeRaf);
+              loupeRaf = 0;
+            }
+          }
+
+          function loupeTick() {
+            if (!loupeOn) { stopLoupeLoop(); return; }
+            loupeCurX += (loupeTargetX - loupeCurX) * 0.22;
+            loupeCurY += (loupeTargetY - loupeCurY) * 0.22;
+            const curMedia = slideEls[currentModalIdx] && slideEls[currentModalIdx].querySelector('img, svg');
+            if (curMedia) {
+              const tx = (50 - loupeCurX) * 0.5;
+              const ty = (50 - loupeCurY) * 0.5;
+              curMedia.style.transform = `translate3d(${tx.toFixed(2)}%, ${ty.toFixed(2)}%, 0) scale(2)`;
+            }
+            if (Math.abs(loupeTargetX - loupeCurX) > 0.08 || Math.abs(loupeTargetY - loupeCurY) > 0.08) {
+              loupeRaf = requestAnimationFrame(loupeTick);
+            } else {
+              loupeRaf = 0;
+            }
+          }
+
+          function setLoupe(state) {
+            loupeOn = state;
+            gallery.classList.toggle('loupe-on', loupeOn);
+            loupeBtn.classList.toggle('v2-btn-primary', loupeOn);
+            loupeBtn.setAttribute('aria-pressed', String(loupeOn));
+            loupeBtn.textContent = loupeOn ? 'Salir Lupa 2x' : 'Lupa 2x';
+            if (!loupeOn) {
+              stopLoupeLoop();
+              slideEls.forEach(s => {
+                const media = s.querySelector('img, svg');
+                if (media) media.style.transform = '';
+              });
+            } else {
+              loupeTargetX = 50; loupeTargetY = 50;
+              loupeCurX = 50; loupeCurY = 50;
+              const curMedia = slideEls[currentModalIdx] && slideEls[currentModalIdx].querySelector('img, svg');
+              if (curMedia) curMedia.style.transform = 'translate3d(0%, 0%, 0) scale(2)';
+            }
+          }
+          activeLoupeStop = stopLoupeLoop;
+
+          const thumbEls = Array.from(document.querySelectorAll('#v2ObraThumbs .v2-obra-fs-thumb'));
+
+          function syncSlide(playTick) {
+            setLoupe(false);
+            track.style.transform = `translate3d(-${currentModalIdx * 100}%, 0, 0)`;
+            slideEls.forEach((s, k) => s.classList.toggle('is-current', k === currentModalIdx));
+            dotEls.forEach((d, k) => d.classList.toggle('on', k === currentModalIdx));
+            thumbEls.forEach((t, k) => t.classList.toggle('is-active', k === currentModalIdx));
+            const cur = slides[currentModalIdx];
+            caption.textContent = `${currentModalIdx + 1} / ${slides.length}` + (cur && cur.credito ? ` · ${cur.credito}` : '');
+            if (playTick && window.POSMO_AUDIO) window.POSMO_AUDIO.tick();
+          }
+
+          thumbEls.forEach(t => {
+            t.addEventListener('click', () => {
+              const nextIdx = parseInt(t.getAttribute('data-thumb-idx'), 10) || 0;
+              if (nextIdx === currentModalIdx) return;
+              currentModalIdx = nextIdx;
+              syncSlide(true);
+            });
+          });
+
+          loupeBtn.addEventListener('click', () => {
+            if (window.POSMO_AUDIO) window.POSMO_AUDIO.click();
+            setLoupe(!loupeOn);
+          });
+          gallery.addEventListener('pointermove', e => {
+            if (!loupeOn) return;
+            const rect = gallery.getBoundingClientRect();
+            loupeTargetX = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+            loupeTargetY = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+            if (reducedMotion) {
+              loupeCurX = loupeTargetX;
+              loupeCurY = loupeTargetY;
+              const curMedia = slideEls[currentModalIdx] && slideEls[currentModalIdx].querySelector('img, svg');
+              if (curMedia) {
+                curMedia.style.transform = `translate3d(${((50 - loupeCurX) * 0.5).toFixed(2)}%, ${((50 - loupeCurY) * 0.5).toFixed(2)}%, 0) scale(2)`;
+              }
+            } else if (!loupeRaf) {
+              loupeRaf = requestAnimationFrame(loupeTick);
+            }
+          });
+          gallery.addEventListener('click', e => {
+            if (e.target.closest('button')) return;
+            if (loupeOn) setLoupe(false);
+          });
+
+          let startX = 0;
+          gallery.addEventListener('pointerdown', e => {
+            if (!loupeOn && !e.target.closest('button')) startX = e.clientX;
+          });
+          gallery.addEventListener('pointerup', e => {
+            if (loupeOn || !startX || slides.length <= 1) return;
+            const diff = e.clientX - startX;
+            startX = 0;
+            if (Math.abs(diff) > 48) {
+              currentModalIdx = (currentModalIdx + (diff < 0 ? 1 : -1) + slides.length) % slides.length;
+              syncSlide(true);
+            }
+          });
+
+          if (slides.length > 1) {
+            document.getElementById('v2SlidePrev').onclick = () => {
+              currentModalIdx = (currentModalIdx - 1 + slides.length) % slides.length;
+              syncSlide(true);
+            };
+            document.getElementById('v2SlideNext').onclick = () => {
+              currentModalIdx = (currentModalIdx + 1) % slides.length;
+              syncSlide(true);
+            };
+          }
+          syncSlide(false);
+        }
+
+        if (isAhoraFs) {
+          mBody.querySelectorAll('[data-aho-jump]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const targetId = btn.getAttribute('data-aho-jump');
+              if (targetId) openModal(targetId, 0);
+            });
+          });
+          mBody.querySelectorAll('[data-aho-fsvote]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const choice = btn.getAttribute('data-aho-fsvote');
+              let votes = {};
+              try { votes = JSON.parse(localStorage.getItem('posmo_v2_ahora_votos_v1') || '{}') || {}; } catch (e) { votes = {}; }
+              if (votes[item.id] === choice) {
+                delete votes[item.id];
+              } else {
+                votes[item.id] = choice;
+              }
+              try { localStorage.setItem('posmo_v2_ahora_votos_v1', JSON.stringify(votes)); } catch (e) {}
+              if (window.POSMO_AUDIO) window.POSMO_AUDIO.click();
+              const nextVote = votes[item.id] || null;
+              const basePct = typeof item.realPct === 'number' ? Math.max(0, Math.min(100, item.realPct)) : 50;
+              const rPct = nextVote ? Math.round((((basePct / 100) * 20 + (nextVote === 'real' ? 1 : 0)) / 21) * 100) : basePct;
+              const hPct = 100 - rPct;
+              const elR = document.getElementById('v2AhoRealTxt');
+              const elH = document.getElementById('v2AhoHumoTxt');
+              const elB = document.getElementById('v2AhoBarReal');
+              const elM = document.getElementById('v2AhoVoteMsg');
+              if (elR) elR.textContent = rPct + '% cambio real';
+              if (elH) elH.textContent = hPct + '% puro humo';
+              if (elB) elB.style.transform = `scaleX(${(rPct / 100).toFixed(3)})`;
+              if (elM) elM.textContent = nextVote === 'real' ? 'Tu voto guardado: Cambio real.' : (nextVote === 'humo' ? 'Tu voto guardado: Puro humo.' : 'Votá según tu práctica diaria.');
+              if (window.gsap && !reducedMotion) {
+                window.gsap.fromTo(btn, { scale: 0.985 }, { scale: 1, duration: 0.16, ease: 'power3.out', clearProps: 'transform' });
+              }
+              mBody.querySelectorAll('[data-aho-fsvote]').forEach(b => {
+                const isAct = b.getAttribute('data-aho-fsvote') === nextVote;
+                b.classList.toggle('is-voted', isAct);
+                b.setAttribute('aria-pressed', String(isAct));
+              });
+            });
+          });
+        }
+
+        if (isVocesFs) {
+          const backBtn = document.getElementById('v2VocFsBack');
+          if (backBtn) {
+            backBtn.addEventListener('click', () => closeModal(false));
+          }
+          mBody.querySelectorAll('[data-voc-jump]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              const targetId = btn.getAttribute('data-voc-jump');
+              if (targetId) openModal(targetId, 0);
+            });
+          });
+          const scroller = document.getElementById('v2VocFsScroll');
+          if (scroller) scroller.scrollTop = 0;
+          if (window.gsap && !reducedMotion) {
+            const animEls = mBody.querySelectorAll('[data-voc-fs-anim]');
+            if (animEls.length) {
+              window.gsap.fromTo(animEls, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.05, ease: 'power3.out', clearProps: 'transform,opacity' });
+            }
+          }
+        }
+
+        if (isObraFs) {
+          const cmpEl = document.getElementById('v2ObraCmp');
+          const cmpStage = document.getElementById('v2ObraCmpStage');
+          const cmpRange = document.getElementById('v2CmpRange');
+          const cmpItem = findItemById('obra-comparador-memoria');
+          const cmpCases = (cmpItem && Array.isArray(cmpItem.casos)) ? cmpItem.casos : [];
+          if (cmpEl && cmpStage && cmpRange) {
+            let lastBucket = Math.floor(Number(cmpRange.value) / 10);
+            cmpRange.addEventListener('input', () => {
+              const val = Number(cmpRange.value) || 85;
+              cmpStage.style.setProperty('--split', val + '%');
+              const bucket = Math.floor(val / 10);
+              if (bucket !== lastBucket) {
+                lastBucket = bucket;
+                if (window.POSMO_AUDIO) window.POSMO_AUDIO.tick();
+              }
+            });
+            cmpEl.querySelectorAll('[data-cmp-idx]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                const ci = parseInt(btn.getAttribute('data-cmp-idx'), 10) || 0;
+                const c = cmpCases[ci];
+                if (!c) return;
+                if (window.POSMO_AUDIO) window.POSMO_AUDIO.click();
+                cmpEl.querySelectorAll('[data-cmp-idx]').forEach(b => b.classList.toggle('is-active', b === btn));
+                const elPrensa = document.getElementById('v2CmpPrensa');
+                const elPosmo = document.getElementById('v2CmpPosmo');
+                const elDato = document.getElementById('v2CmpDato');
+                if (elPrensa) elPrensa.textContent = '“' + (c.prensa || '') + '”';
+                if (elPosmo) elPosmo.textContent = c.lecturaPosmo || '';
+                if (elDato) elDato.textContent = c.datoVerificable || '';
+              });
+            });
+          }
+        }
+
+        modalBg.classList.add('open');
+        modalBg.setAttribute('aria-hidden', 'false');
+        setBackgroundInert(true);
+        if (lenis) { try { lenis.stop(); } catch (e) {} }
+
+        if (isIntraNav) {
+          if (window.POSMO_AUDIO) window.POSMO_AUDIO.click();
+          if (window.gsap && !reducedMotion) {
+            window.gsap.fromTo(mBody, { opacity: 0 }, { opacity: 1, duration: 0.18, ease: 'power2.out', clearProps: 'opacity' });
+          }
+        } else {
+          if (window.POSMO_AUDIO) window.POSMO_AUDIO.open();
+          if (isFull && window.gsap && modalBox && !reducedMotion) {
+            window.gsap.fromTo(modalBox,
+              { yPercent: 100, opacity: 1 },
+              { yPercent: 0, opacity: 1, duration: 0.32, ease: 'expo.out', clearProps: 'transform,opacity' }
+            );
+          }
+        }
+
+        const closeBtn = document.getElementById('v2ModalClose');
+        if (closeBtn && !wasOpen) {
+          requestAnimationFrame(() => { try { closeBtn.focus(); } catch (e) {} });
+        }
+
+        if (item.id && location.hash !== '#' + item.id) {
+          try { history.replaceState(null, '', '#' + item.id); } catch (e) {}
+        }
+      }
+
+      function closeModal(skipHashRestore) {
+        const modalBg = document.getElementById('v2ModalBg');
+        const modalBox = document.getElementById('v2ModalBox');
+        if (!modalBg || !modalBg.classList.contains('open') || isClosingModal) return;
+
+        if (activeLoupeStop) { try { activeLoupeStop(); } catch (e) {} activeLoupeStop = null; }
+        if (!skipHashRestore && window.POSMO_AUDIO) window.POSMO_AUDIO.click();
+
+        const isFull = modalBg.classList.contains('is-fullscreen');
+        const toRestoreFocus = prevFocusEl;
+        prevFocusEl = null;
+
+        const finalizeClose = () => {
+          isClosingModal = false;
+          modalBg.classList.remove('open', 'is-fullscreen');
+          if (modalBox) {
+            modalBox.classList.remove('is-fullscreen');
+            if (window.gsap) window.gsap.set(modalBox, { clearProps: 'transform,opacity' });
+          }
+          modalBg.setAttribute('aria-hidden', 'true');
+          setBackgroundInert(false);
+          currentModalItem = null;
+          syncLenisForSection();
+          if (!skipHashRestore) {
+            const targetHash = '#' + activeSection;
+            if (location.hash !== targetHash) {
+              try { history.replaceState(null, '', targetHash); } catch (e) {}
+            }
+          }
+          if (toRestoreFocus && typeof toRestoreFocus.focus === 'function' && toRestoreFocus.isConnected) {
+            try { toRestoreFocus.focus(); } catch (e) {}
+          }
+        };
+
+        if (isFull && !skipHashRestore && window.gsap && modalBox && !reducedMotion) {
+          isClosingModal = true;
+          window.gsap.to(modalBox, {
+            y: 14,
+            opacity: 0,
+            duration: 0.22,
+            ease: 'power2.in',
+            onComplete: finalizeClose
+          });
+        } else {
+          finalizeClose();
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         DEEP-LINKING (#scroll, #obras, ..., #<item.id>)
+      -------------------------------------------------------------------- */
+      function resolveHash(isInitial) {
+        const raw = decodeURIComponent((location.hash || '').replace(/^#/, '').trim());
+        if (!raw) {
+          if (isInitial) go('scroll', { updateHash: false, scrollTop: false, force: true });
+          return;
+        }
+        let lower = raw.toLowerCase();
+        if (lower === 'inicio') lower = 'scroll';
+        if (SECTIONS.includes(lower)) {
+          go(lower, { updateHash: false, scrollTop: !isInitial, force: isInitial });
+          return;
+        }
+        const item = findItemById(raw);
+        if (item) {
+          const itemSection = SECTIONS.includes(item.cat) ? item.cat : 'scroll';
+          go(itemSection, { updateHash: false, scrollTop: false, force: isInitial, keepModal: true });
+          openModal(item, 0);
+          return;
+        }
+        if (isInitial) {
+          go('scroll', { updateHash: false, scrollTop: false, force: true });
+        }
+      }
+
+      /* --------------------------------------------------------------------
+         BOOT PRINCIPAL (Modo Revisión retirado · Reloj Buenos Aires en vivo)
+      -------------------------------------------------------------------- */
+      function startBaClock() {
+        const el = document.getElementById('v2BaClock');
+        if (!el) return;
+        const update = () => {
+          try {
+            const fmt = new Intl.DateTimeFormat('es-AR', {
+              timeZone: 'America/Argentina/Buenos_Aires',
+              hour: '2-digit',
+              minute: '2-digit',
+              second: '2-digit',
+              hour12: false
+            });
+            el.textContent = 'BS AS ' + fmt.format(new Date());
+          } catch (e) {
+            const d = new Date();
+            el.textContent = 'BS AS ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+          }
+        };
+        update();
+        setInterval(update, 1000);
+      }
+
+      function populateCollaboratorAvatars() {
+        const wrap = document.getElementById('v2CollabAvatars');
+        const data = getData();
+        if (!wrap || !data || !Array.isArray(data.vocesCarrusel)) return;
+        const sample = data.vocesCarrusel.slice(0, 4);
+        wrap.innerHTML = sample.map(v =>
+          `<img class="v2-collab-avatar" src="${escapeHtml(v.foto)}" alt="${escapeHtml(v.nombre)}" referrerpolicy="no-referrer" loading="lazy" />`
+        ).join('');
+      }
+
+      function syncSoundButtons() {
+        const on = window.POSMO_AUDIO ? window.POSMO_AUDIO.isEnabled() : false;
+        ['btnSoundToggle', 'btnSoundToggleMobile'].forEach(id => {
+          const b = document.getElementById(id);
+          if (!b) return;
+          b.classList.toggle('is-on', on);
+          b.setAttribute('aria-pressed', String(on));
+          b.textContent = on ? 'Audio' : 'Mudo';
+        });
+      }
+
+      function toggleSound() {
+        if (!window.POSMO_AUDIO) return;
+        window.POSMO_AUDIO.toggle();
+        syncSoundButtons();
+      }
+
+      function boot() {
+        if (booted) return;
+        booted = true;
+
+        initLenis();
+        initCadCursor();
+        syncSoundButtons();
+        populateCollaboratorAvatars();
+        startBaClock();
+
+        // Intro curtain: click dismiss + regla de sesión / hash / reduced-motion
+        const curtain = document.getElementById('introCurtain');
+        if (curtain) {
+          curtain.addEventListener('click', () => {
+            if (window.POSMO_AUDIO) window.POSMO_AUDIO.click();
+            dismissIntro(false);
+          });
+        }
+        const initialRawHash = decodeURIComponent((location.hash || '').replace(/^#/, '').trim()).toLowerCase();
+        let introSeen = false;
+        try { introSeen = sessionStorage.getItem(INTRO_KEY) === '1'; } catch (e) {}
+        const hasNonScrollHash = initialRawHash !== '' && initialRawHash !== 'scroll' && initialRawHash !== 'inicio';
+        if (!introSeen && !hasNonScrollHash && !reducedMotion) {
+          showIntro(false);
+        } else {
+          dismissIntro(true);
+        }
+
+        // Navegación principal editorial
+        document.querySelectorAll('#v2NavPills .v2-nav-item').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (window.POSMO_AUDIO) window.POSMO_AUDIO.click();
+            go(btn.getAttribute('data-section'));
+          });
+        });
+
+        // Marca izquierda vuelve a Scroll
+        const brandHome = document.getElementById('brandHomeBtn');
+        if (brandHome) {
+          brandHome.addEventListener('click', () => {
+            if (window.POSMO_AUDIO) window.POSMO_AUDIO.click();
+            go('scroll');
+          });
+        }
+
+        // Cluster "+ 6 colaboradores" y botón móvil Sumate -> Nosotros (foco en Sumate)
+        ['v2CollabBtn', 'btnSumateMobile'].forEach(id => {
+          const btn = document.getElementById(id);
+          if (!btn) return;
+          btn.addEventListener('click', () => {
+            if (window.POSMO_AUDIO) window.POSMO_AUDIO.click();
+            go('nosotros', { focusAnchor: 'sumate' });
+          });
+        });
+
+        // Botones de audio
+        ['btnSoundToggle', 'btnSoundToggleMobile'].forEach(id => {
+          const b = document.getElementById(id);
+          if (b) b.addEventListener('click', toggleSound);
+        });
+
+        // Modal cierre por botón, backdrop y teclado (con focus trap + exclusión de inputs)
+        const modalBg = document.getElementById('v2ModalBg');
+        const modalBox = document.getElementById('v2ModalBox');
+        const modalClose = document.getElementById('v2ModalClose');
+        if (modalClose) modalClose.addEventListener('click', () => closeModal(false));
+        if (modalBg) {
+          modalBg.addEventListener('click', e => {
+            if (e.target === modalBg) closeModal(false);
+          });
+        }
+
+        window.addEventListener('keydown', e => {
+          const tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+          const inInput = tag === 'input' || tag === 'textarea' || tag === 'select';
+          if (modalBg && modalBg.classList.contains('open') && !isClosingModal) {
+            if (e.key === 'Escape') { closeModal(false); return; }
+            if (e.key === 'Tab' && modalBox) {
+              const focusables = getFocusable(modalBox);
+              if (focusables.length) {
+                const first = focusables[0];
+                const last = focusables[focusables.length - 1];
+                if (e.shiftKey && (document.activeElement === first || !modalBox.contains(document.activeElement))) {
+                  e.preventDefault();
+                  last.focus();
+                } else if (!e.shiftKey && document.activeElement === last) {
+                  e.preventDefault();
+                  first.focus();
+                }
+              }
+              return;
+            }
+            if (!inInput && e.key === 'ArrowLeft') { const b = document.getElementById('v2SlidePrev'); if (b) b.click(); return; }
+            if (!inInput && e.key === 'ArrowRight') { const b = document.getElementById('v2SlideNext'); if (b) b.click(); return; }
+          } else if (e.key === 'Escape' && curtain && !curtain.classList.contains('is-hidden')) {
+            dismissIntro(false);
+          }
+        });
+
+        window.addEventListener('resize', () => syncLenisForSection());
+        window.addEventListener('hashchange', () => resolveHash(false));
+
+        resolveHash(true);
+        requestAnimationFrame(() => document.body.classList.add('v2-ready'));
+      }
+
+      window.POSMO_V2 = {
+        registerSection: registerSection,
+        go: go,
+        openModal: openModal,
+        closeModal: closeModal,
+        isReviewOn: isReviewOn,
+        isReducedMotion: isReducedMotion,
+        onIntroReady: onIntroReady,
+        copyLink: copyLink,
+        escapeHtml: escapeHtml,
+        janoSvg: janoSvg,
+        getData: getData,
+        replayIntro: replayIntro,
+        scrollTo: scrollToTarget,
+        scrollToTarget: scrollToTarget,
+        refreshMotion: refreshMotion,
+        getLenis: function () { return lenis; },
+        boot: boot
+      };
+    })();
+  </script>
+
+  <!-- 3. Módulos de sección (Ola 2 — tolerante si todavía no existen en Ola 1) -->
+  <script src="./v2/sec_inicio.js" charset="UTF-8"></script>
+  <script src="./v2/sec_obras.js" charset="UTF-8"></script>
+  <script src="./v2/sec_voces_tesis.js" charset="UTF-8"></script>
+  <script src="./v2/sec_ahora.js" charset="UTF-8"></script>
+  <script src="./v2/sec_nosotros.js" charset="UTF-8"></script>
+
+  <!-- 4. Arranque limpio -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.POSMO_V2 && typeof window.POSMO_V2.boot === 'function') {
+        window.POSMO_V2.boot();
+      }
+    });
+  </script>
+</body>
+</html>
