@@ -22,7 +22,7 @@
   var reducedMotion = false;
 
   var lastAnyAt = 0;
-  var lastByKind = { tick: 0, click: 0, open: 0, station: 0 };
+  var lastByKind = { tick: 0, click: 0, open: 0, station: 0, rustle: 0 };
   var activeVoices = 0;
   var MAX_VOICES = 3;
   var GLOBAL_GATE_MS = 45;
@@ -286,6 +286,37 @@
     osc.stop(now + 0.086);
   }
 
+  /* 5. hoverRustle: 26 ms (4 ms A / 22 ms D), ruido suave tipo papel/vellum BP 780-1120 Hz + LP 1750 Hz */
+  function synthHoverRustle(ac) {
+    var now = ac.currentTime;
+    var src = ac.createBufferSource();
+    src.buffer = getNoiseBuffer(ac);
+
+    var bp = ac.createBiquadFilter();
+    bp.type = 'bandpass';
+    var centerFreq = 860 + (Math.random() * 240 - 120);
+    bp.frequency.setValueAtTime(centerFreq, now);
+    bp.Q.setValueAtTime(2.3, now);
+
+    var lp = ac.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(1750, now);
+
+    var gain = ac.createGain();
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.026, now + 0.004);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.026);
+
+    src.connect(bp);
+    bp.connect(lp);
+    lp.connect(gain);
+    gain.connect(masterBus);
+
+    trackVoice(src, 42);
+    src.start(now);
+    src.stop(now + 0.028);
+  }
+
   function dispatchSound(kind, arg) {
     if (!ctx || !masterBus || ctx.state !== 'running') return;
     markTriggered(kind);
@@ -293,12 +324,14 @@
     else if (kind === 'click') synthClick(ctx);
     else if (kind === 'open') synthOpen(ctx);
     else if (kind === 'station') synthStation(ctx, arg);
+    else if (kind === 'rustle') synthHoverRustle(ctx);
   }
 
   function tick() { runWithContext('tick', 75); }
   function click() { runWithContext('click', 50); }
   function open() { runWithContext('open', 180); }
   function station(idx) { runWithContext('station', 450, idx); }
+  function hoverRustle() { runWithContext('rustle', 95); }
 
   function isEnabled() {
     return enabled;
@@ -336,6 +369,7 @@
     tick: tick,
     station: station,
     open: open,
+    hoverRustle: hoverRustle,
     isEnabled: isEnabled,
     setEnabled: setEnabled,
     setMasterGain: setMasterGain,

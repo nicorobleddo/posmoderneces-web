@@ -385,19 +385,55 @@
       '.scr-mobile {',
       '  display: none;',
       '}',
+      '.scr-mob-toggle-btn {',
+      '  display: none;',
+      '}',
       '@media (max-width: 980px) {',
       '  .scr-hud-hint { display: none; }',
       '}',
       '@media (max-width: 767px) {',
-      '  .scr-shell { display: none; }',
-      '  .scr-drag-badge { display: none; }',
-      '  .scr-mobile {',
+      '  .scr-shell {',
       '    display: block;',
+      '    height: 100dvh;',
+      '    min-height: 100vh;',
+      '  }',
+      '  .scr-shell.is-list-mode {',
+      '    display: none;',
+      '  }',
+      '  .scr-drag-badge { display: none; }',
+      '  .scr-wm-word { font-size: clamp(36px, 11.5vw, 56px); }',
+      '  .scr-wm-sub { font-size: 9.5px; letter-spacing: 0.2em; }',
+      '  .scr-hud {',
+      '    height: auto;',
+      '    display: flex;',
+      '    flex-direction: column;',
+      '    align-items: stretch;',
+      '    gap: 6px;',
+      '    padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px));',
+      '  }',
+      '  .scr-hud-left { display: none; }',
+      '  .scr-hud-center {',
+      '    justify-content: space-between;',
+      '    width: 100%;',
+      '  }',
+      '  .scr-hud-right {',
+      '    justify-content: flex-start;',
+      '    overflow-x: auto;',
+      '    scrollbar-width: none;',
+      '    width: 100%;',
+      '  }',
+      '  .scr-hud-right::-webkit-scrollbar { display: none; }',
+      '  .scr-mob-toggle-btn { display: inline-flex; }',
+      '  .scr-mobile {',
+      '    display: none;',
       '    width: 100%;',
       '    max-width: 100vw;',
       '    overflow-x: hidden;',
       '    padding: 16px 12px 56px;',
       '    background: #FFFFFF;',
+      '  }',
+      '  .scr-mobile.is-list-mode {',
+      '    display: block;',
       '  }',
       '  .scr-mob-head {',
       '    display: flex;',
@@ -407,10 +443,16 @@
       '    margin-bottom: 18px;',
       '    border-bottom: 1px solid rgba(18, 18, 17, 0.16);',
       '  }',
+      '  .scr-mob-head-row {',
+      '    display: flex;',
+      '    align-items: center;',
+      '    justify-content: space-between;',
+      '    gap: 10px;',
+      '  }',
       '  .scr-mob-title {',
       '    font-family: var(--font-display);',
       '    font-weight: 800;',
-      '    font-size: 32px;',
+      '    font-size: 28px;',
       '    line-height: 0.96;',
       '    letter-spacing: -0.03em;',
       '  }',
@@ -600,11 +642,12 @@
       );
     }).join('');
 
+    var wmSub = (data && data.meta && data.meta.ui && data.meta.ui.scrollWatermarkSub) || 'ARCHIVO EN CONSTRUCCIÓN';
     return (
       '<section class="scr-shell" id="scrShell" aria-label="Mesa espacial Scroll POSMODERNECES">' +
         '<div class="scr-watermark" id="scrWatermark" aria-hidden="true">' +
           '<div class="scr-wm-word">POSMODERNECES</div>' +
-          '<div class="scr-wm-sub">ARCHIVO ABIERTO</div>' +
+          '<div class="scr-wm-sub" data-edit-path="meta.ui.scrollWatermarkSub">' + esc(wmSub) + '</div>' +
         '</div>' +
 
         '<div class="scr-world" id="scrWorld">' + worldCardsHtml + '</div>' +
@@ -621,11 +664,11 @@
             '<span class="scr-hud-hint">Arrastrá · Rueda para zoom</span>' +
             '<div class="scr-zoom-group" role="group" aria-label="Control de zoom">' +
               '<button type="button" class="scr-hud-btn" id="scrZoomOut" aria-label="Alejar">&minus;</button>' +
-              '<button type="button" class="scr-hud-btn" id="scrZoomReset" title="Restablecer zoom al 100%">100%</button>' +
+              '<button type="button" class="scr-hud-btn" id="scrZoomReset" title="Restablecer zoom">100%</button>' +
               '<button type="button" class="scr-hud-btn" id="scrZoomIn" aria-label="Acercar">+</button>' +
             '</div>' +
             '<button type="button" class="scr-hud-btn" id="scrCenterBtn">Centrar</button>' +
-            '<button type="button" class="scr-hud-btn" id="scrRandBtn">Azar</button>' +
+            '<button type="button" class="scr-hud-btn scr-mob-toggle-btn" id="scrListModeBtn">Lista</button>' +
           '</div>' +
 
           '<div class="scr-hud-right" role="group" aria-label="Filtros del archivo espacial">' +
@@ -640,7 +683,10 @@
 
       '<section class="scr-mobile" id="scrMobile" aria-label="Archivo Scroll móvil">' +
         '<div class="scr-mob-head">' +
-          '<h1 class="scr-mob-title">POSMODERNECES</h1>' +
+          '<div class="scr-mob-head-row">' +
+            '<h1 class="scr-mob-title">POSMODERNECES</h1>' +
+            '<button type="button" class="scr-hud-btn is-active" id="scrMapModeBtn">Mapa 2D</button>' +
+          '</div>' +
           '<div class="scr-mob-filters" role="group" aria-label="Filtros del archivo">' +
             '<span class="scr-hud-label" style="align-self:center;">Filtros:</span>' +
             '<button type="button" class="scr-hud-btn is-active" data-scr-mfilter="todo" aria-pressed="true">Todo</button>' +
@@ -701,11 +747,29 @@
       };
     });
 
-    var MIN_ZOOM = 0.55;
+    var MIN_ZOOM = 0.45;
     var MAX_ZOOM = 1.45;
+    var defaultZoom = window.innerWidth < 768 ? 0.62 : 1;
     var zoomResetBtn = shell.querySelector('#scrZoomReset');
     var zoomOutBtn = shell.querySelector('#scrZoomOut');
     var zoomInBtn = shell.querySelector('#scrZoomIn');
+    var listModeBtn = shell.querySelector('#scrListModeBtn');
+    var mapModeBtn = mobRoot ? mobRoot.querySelector('#scrMapModeBtn') : null;
+    if (listModeBtn && mobRoot) {
+      listModeBtn.addEventListener('click', function () {
+        audio('click');
+        shell.classList.add('is-list-mode');
+        mobRoot.classList.add('is-list-mode');
+      });
+    }
+    if (mapModeBtn && mobRoot) {
+      mapModeBtn.addEventListener('click', function () {
+        audio('click');
+        shell.classList.remove('is-list-mode');
+        mobRoot.classList.remove('is-list-mode');
+        applyTransforms();
+      });
+    }
 
     function getBounds(z) {
       var zoom = typeof z === 'number' ? z : curZoom;
@@ -770,9 +834,9 @@
       return { x: rx, y: ry, hitEdge: hitEdge };
     }
 
-    var curZoom = 1;
-    var targetZoom = 1;
-    var start = getCenterPos(1);
+    var curZoom = defaultZoom;
+    var targetZoom = defaultZoom;
+    var start = getCenterPos(defaultZoom);
     var curX = start.x;
     var curY = start.y;
     var targetX = start.x;
@@ -789,6 +853,9 @@
     var originX = 0;
     var originY = 0;
     var activePointerId = null;
+    var activePointers = new Map();
+    var pinchStartDist = 0;
+    var pinchStartZoom = defaultZoom;
     var samples = [];
 
     /* Badge cursor rAF independiente */
@@ -853,7 +920,7 @@
     }
 
     function wakeLoop() {
-      if (window.innerWidth < 768) return;
+      if (shell.classList.contains('is-list-mode')) return;
       var modalOpen = document.getElementById('v2ModalBg') && document.getElementById('v2ModalBg').classList.contains('open');
       if (modalOpen) return;
       if (isReduced()) {
@@ -936,7 +1003,7 @@
 
     function tick(now) {
       var modalOpen = document.getElementById('v2ModalBg') && document.getElementById('v2ModalBg').classList.contains('open');
-      if (modalOpen || window.innerWidth < 768) {
+      if (modalOpen || shell.classList.contains('is-list-mode')) {
         stopLoop();
         mode = 'idle';
         return;
@@ -1016,17 +1083,18 @@
     /* Entrada con aceleración sincronizada tras el isologo Jano V3 */
     function runEntrance() {
       if (!shell.isConnected || isReduced() || !gsap) return;
-      var z0 = 0.88;
+      var zGoal = window.innerWidth < 768 ? 0.62 : 1;
+      var z0 = zGoal * 0.88;
       var p0 = getCenterPos(z0);
-      var p1 = getCenterPos(1);
+      var p1 = getCenterPos(zGoal);
       curZoom = z0;
       curX = p0.x;
       curY = p0.y;
-      targetZoom = 1;
+      targetZoom = zGoal;
       targetX = p1.x;
       targetY = p1.y;
       applyTransforms();
-      glideTo(p1.x, p1.y, 0.52, 'expo.out', null, 1);
+      glideTo(p1.x, p1.y, 0.52, 'expo.out', null, zGoal);
 
       var coreCards = worldCards.filter(function (c) { return c.getAttribute('data-scr-core') === '1'; });
       if (coreCards.length) {
@@ -1042,11 +1110,19 @@
       runEntrance();
     }
 
-    /* Arrastre 360° con setPointerCapture, pointercancel e inercia */
+    /* Arrastre 360° (mouse + touch 1 dedo) y pinch-to-zoom (touch 2 dedos) */
     var onPointerDown = function (e) {
-      if (window.innerWidth < 768) return;
+      if (shell.classList.contains('is-list-mode')) return;
       if (e.button !== 0 && e.pointerType === 'mouse') return;
       if (e.target.closest('.scr-hud')) return;
+      activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (activePointers.size === 2) {
+        var pts = Array.from(activePointers.values());
+        pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+        pinchStartZoom = targetZoom;
+        mode = 'glide';
+        return;
+      }
       stopGlide();
       mode = 'drag';
       movedDist = 0;
@@ -1065,6 +1141,17 @@
     };
 
     var onPointerMove = function (e) {
+      if (activePointers.has(e.pointerId)) {
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      }
+      if (activePointers.size === 2 && pinchStartDist > 0) {
+        var pts = Array.from(activePointers.values());
+        var dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+        var midX = (pts[0].x + pts[1].x) / 2;
+        var midY = (pts[0].y + pts[1].y) / 2;
+        zoomAround(pinchStartZoom * (dist / pinchStartDist), midX, midY);
+        return;
+      }
       if (badge && window.innerWidth >= 768) {
         badgeTx = e.clientX + 14;
         badgeTy = e.clientY + 14;
@@ -1088,6 +1175,8 @@
     };
 
     var endDrag = function (e) {
+      if (e && activePointers.has(e.pointerId)) activePointers.delete(e.pointerId);
+      if (activePointers.size < 2) pinchStartDist = 0;
       if (mode !== 'drag') return;
       shell.classList.remove('is-dragging');
       if (activePointerId !== null && typeof shell.releasePointerCapture === 'function') {
@@ -1255,8 +1344,9 @@
     if (zoomResetBtn) {
       zoomResetBtn.addEventListener('click', function () {
         audio('click');
-        var c = getCenterPos(1);
-        glideTo(c.x, c.y, 0.38, 'power3.out', null, 1);
+        var dz = window.innerWidth < 768 ? 0.62 : 1;
+        var c = getCenterPos(dz);
+        glideTo(c.x, c.y, 0.38, 'power3.out', null, dz);
       });
     }
 
@@ -1264,30 +1354,10 @@
     if (centerBtn) {
       centerBtn.addEventListener('click', function () {
         audio('click');
-        var c = getCenterPos(1);
+        var dz = window.innerWidth < 768 ? 0.62 : 1;
+        var c = getCenterPos(dz);
         worldCards.forEach(function (el) { el.classList.remove('is-focus'); });
-        glideTo(c.x, c.y, 0.42, 'power3.out', null, 1);
-      });
-    }
-
-    var randBtn = shell.querySelector('#scrRandBtn');
-    if (randBtn) {
-      randBtn.addEventListener('click', function () {
-        audio('click');
-        var visible = worldCards.filter(function (c) { return !c.classList.contains('is-dim'); });
-        if (!visible.length) visible = worldCards;
-        var pick = visible[Math.floor(Math.random() * visible.length)];
-        if (!pick) return;
-        var goalZ = 1;
-        var b = getBounds(goalZ);
-        var cx = (parseFloat(pick.getAttribute('data-cx')) || (pick.offsetLeft + pick.offsetWidth / 2)) * goalZ;
-        var cy = (parseFloat(pick.getAttribute('data-cy')) || (pick.offsetTop + pick.offsetHeight / 2)) * goalZ;
-        worldCards.forEach(function (el) { el.classList.toggle('is-focus', el === pick); });
-        glideTo(b.w / 2 - cx, b.h / 2 - cy, 0.56, 'expo.out', function () {
-          if (gsap && !isReduced()) {
-            gsap.fromTo(pick, { scale: 1 }, { scale: 1.025, duration: 0.14, yoyo: true, repeat: 1, ease: 'power2.out', clearProps: 'scale' });
-          }
-        }, goalZ);
+        glideTo(c.x, c.y, 0.42, 'power3.out', null, dz);
       });
     }
 

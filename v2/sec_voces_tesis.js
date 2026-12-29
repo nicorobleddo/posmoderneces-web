@@ -1843,7 +1843,7 @@
           <span>${esc(faces[4].nombre)} · PREGUNTA 02</span>
           <span class="voc-bw-tag">MAQUETA</span>
         </div>
-        <div class="voc-bw-midquote">${esc(cleanMaquetaQuote(faces[4].cita))}</div>
+        <div class="voc-bw-midquote" data-edit-path="vocesCarrusel.${esc(faces[4].id)}.cita">${esc(cleanMaquetaQuote(faces[4].cita))}</div>
         <div class="voc-bw-foot">
           <div class="voc-bw-who">
             <span class="voc-bw-mini-avatar"><img src="${esc(faces[4].foto)}" alt="${esc(faces[4].nombre)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.opacity='0'" /></span>
@@ -1863,7 +1863,7 @@
           <span>${esc(faces[0].nombre)} · CABA</span>
           <span class="voc-bw-tag">MAQUETA</span>
         </div>
-        <div class="voc-bw-bigquote">${esc(cleanMaquetaQuote(faces[0].cita))}</div>
+        <div class="voc-bw-bigquote" data-edit-path="vocesCarrusel.${esc(faces[0].id)}.cita">${esc(cleanMaquetaQuote(faces[0].cita))}</div>
         <div class="voc-bw-foot">
           <div class="voc-bw-who">
             <span class="voc-bw-mini-avatar"><img src="${esc(faces[0].foto)}" alt="${esc(faces[0].nombre)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.opacity='0'" /></span>
@@ -1900,7 +1900,7 @@
           <span>${esc(faces[5].nombre)}</span>
           <span class="voc-bw-tag">MAQUETA</span>
         </div>
-        <div class="voc-bw-bigquote">${esc(cleanMaquetaQuote(faces[5].cita))}</div>
+        <div class="voc-bw-bigquote" data-edit-path="vocesCarrusel.${esc(faces[5].id)}.cita">${esc(cleanMaquetaQuote(faces[5].cita))}</div>
         <div class="voc-bw-foot">
           <div class="voc-bw-who">
             <span class="voc-bw-mini-avatar"><img src="${esc(faces[5].foto)}" alt="${esc(faces[5].nombre)}" referrerpolicy="no-referrer" loading="lazy" onerror="this.style.opacity='0'" /></span>
@@ -2041,8 +2041,8 @@
       <div class="voc-bw-root">
         <header class="voc-bw-head">
           <div>
-            <h1 class="voc-bw-title">VOCES</h1>
-            <p class="voc-bw-lead">Caras, citas y conversaciones con estudios, cátedras y estudiantes de Buenos Aires. Tocá cualquier bloque para abrir la entrevista completa.</p>
+            <h1 class="voc-bw-title" data-edit-path="meta.ui.vocesTitle">${esc((data && data.meta && data.meta.ui && data.meta.ui.vocesTitle) || 'VOCES')}</h1>
+            <p class="voc-bw-lead" data-edit-path="meta.ui.vocesLead">${esc((data && data.meta && data.meta.ui && data.meta.ui.vocesLead) || 'Caras, citas y conversaciones con estudios, cátedras y estudiantes de Buenos Aires. Tocá cualquier bloque para abrir la entrevista completa.')}</p>
           </div>
           <div class="voc-bw-filters" role="group" aria-label="Filtrar voces">
             <button type="button" class="voc-bw-fbtn ${vocesFilter === 'todas' ? 'is-active' : ''}" data-voc-filter="todas" aria-pressed="${vocesFilter === 'todas'}">Todas</button>
@@ -2056,7 +2056,7 @@
         <footer class="voc-bw-footer">
           <button type="button" class="voc-bw-sumate-bar js-voc-sumate">
             <span>¿Querés proponer una entrevista o texto firmado con datos de proceso?</span>
-            <span>Sumá tu voz en Nosotros &rarr;</span>
+            <span>Sumá tu voz en Equipo &rarr;</span>
           </button>
         </footer>
       </div>

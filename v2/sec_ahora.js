@@ -653,6 +653,7 @@
         var cover = t.portada || EJE_COVERS[t.eje] || EJE_COVERS['IA y tecnología'];
         return (
           '<a href="#' + esc(t.id) + '" class="sec-aho-hook" ' +
+            'data-edit-path="ahoraMuro.' + esc(t.id) + '.titulo" ' +
             'data-aho-tid="' + esc(t.id) + '" ' +
             'data-aho-date="' + esc(t.fecha || '') + '" ' +
             'data-aho-eje="' + esc(t.eje || '') + '" ' +
@@ -707,8 +708,8 @@
       '<div class="sec-aho-root" id="secAhoRoot" style="--aho-size:' + calib.fontSize + 'px;--aho-lh:' + calib.lineHeight + ';">' +
         '<header class="sec-aho-head">' +
           '<div class="sec-aho-head-main">' +
-            '<h1 class="sec-aho-title">AHORA</h1>' +
-            '<p class="sec-aho-lead">Coyuntura, IA y oficio desde Buenos Aires. Elegí un titular para abrir nuestra interpretación y su fuente primaria.</p>' +
+            '<h1 class="sec-aho-title" data-edit-path="meta.ui.ahoraTitle">' + esc((data && data.meta && data.meta.ui && data.meta.ui.ahoraTitle) || 'AHORA') + '</h1>' +
+            '<p class="sec-aho-lead" data-edit-path="meta.ui.ahoraLead">' + esc((data && data.meta && data.meta.ui && data.meta.ui.ahoraLead) || 'Coyuntura, IA y oficio desde Buenos Aires. Elegí un titular para abrir nuestra interpretación y su fuente primaria.') + '</p>' +
           '</div>' +
           '<div class="sec-aho-filters-wrap" role="group" aria-label="Filtrar titulares por eje">' +
             filtersHtml +
@@ -933,6 +934,7 @@
     var prevDate = container.querySelector('#ahoPrevDate');
     var prevEje = container.querySelector('#ahoPrevEje');
     var prevCopy = container.querySelector('#ahoPrevCopy');
+    var lastHoveredLink = null;
 
     function positionPreview(clientX, clientY) {
       if (!previewEl || window.innerWidth <= 900) return;
@@ -948,6 +950,10 @@
     }
 
     function showInspector(link, ev) {
+      if (link !== lastHoveredLink) {
+        lastHoveredLink = link;
+        audio('hoverRustle');
+      }
       var dt = link.getAttribute('data-aho-date') || '';
       var ej = link.getAttribute('data-aho-eje') || '';
       var tg = link.getAttribute('data-aho-tag') || '';
@@ -988,6 +994,7 @@
     }
 
     function resetInspector(link) {
+      lastHoveredLink = null;
       var river = link && link.closest ? link.closest('.sec-aho-river') : null;
       if (river) river.classList.remove('is-hovering');
       if (previewEl) previewEl.classList.remove('is-visible');

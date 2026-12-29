@@ -388,7 +388,8 @@ html[data-tone="plano"] img {
   transition: background-color 220ms var(--ease-out), color 220ms var(--ease-out), border-color 220ms var(--ease-out);
 }
 
-.v2-brand-btn:hover {
+.v2-brand-btn:hover,
+.v2-brand-btn.is-active {
   background: var(--shell-inv-bg);
   color: var(--shell-inv-fg);
 }
@@ -2601,7 +2602,8 @@ body.review-on .rev-hover {
   }
 
   body[data-section="scroll"] .v2-main {
-    padding-top: var(--topbar-h);
+    padding-top: 0;
+    padding-bottom: 0;
   }
 
   .v2-stage {

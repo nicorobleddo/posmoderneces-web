@@ -52,7 +52,7 @@
         </svg>
       </div>
       <div class="intro-wordmark" id="introWordmark">POSMODERNECES</div>
-      <div class="intro-sub" id="introSub">ARCHIVO ABIERTO</div>
+      <div class="intro-sub" id="introSub">ARCHIVO EN CONSTRUCCIÓN</div>
     </div>
   </div>
 
@@ -92,16 +92,15 @@
     </div>
 
     <nav class="v2-nav-bar" id="v2NavPills" aria-label="Secciones principales">
-      <button type="button" class="v2-nav-item" data-section="scroll">Scroll</button>
       <button type="button" class="v2-nav-item" data-section="obras">Obras</button>
       <button type="button" class="v2-nav-item" data-section="voces">Voces</button>
       <button type="button" class="v2-nav-item" data-section="ahora">Ahora</button>
-      <button type="button" class="v2-nav-item" data-section="nosotros">Nosotros</button>
+      <button type="button" class="v2-nav-item" data-section="nosotros">Equipo</button>
     </nav>
 
     <div class="v2-topbar-right">
       <div class="v2-collab-wrap">
-        <button type="button" class="v2-collab-cluster" id="v2CollabBtn" aria-describedby="v2CollabPopover" title="Red editorial en construcción y convocatoria abierta en Nosotros">
+        <button type="button" class="v2-collab-cluster" id="v2CollabBtn" aria-describedby="v2CollabPopover" title="Red editorial en construcción y convocatoria abierta en Equipo">
           <span class="v2-collab-avatars" id="v2CollabAvatars" aria-hidden="true"></span>
           <span class="v2-collab-live">
             <span class="v2-live-dot" aria-hidden="true"></span>
@@ -111,7 +110,7 @@
         <div class="v2-collab-popover" id="v2CollabPopover" role="tooltip">
           <div class="v2-collab-pop-head">Red en construcción · Maqueta UX</div>
           <p class="v2-collab-pop-copy">Convocatoria abierta a estudios, docentes y estudiantes para sumar obras y conversaciones junto a Nicolás O. Robledo.</p>
-          <span class="v2-collab-pop-cta">Sumate en Nosotros &rarr;</span>
+          <span class="v2-collab-pop-cta">Sumate en Equipo &rarr;</span>
         </div>
       </div>
 
@@ -166,7 +165,7 @@
         obras: 'Obras',
         voces: 'Voces',
         ahora: 'Ahora',
-        nosotros: 'Nosotros'
+        nosotros: 'Equipo'
       };
       const INTRO_KEY = 'posmo_v2_intro_seen';
 
@@ -218,7 +217,7 @@
 
       function computeSectionWantsLenis(secId) {
         const id = secId || activeSection;
-        if (id === 'scroll' && window.innerWidth >= 768) return false;
+        if (id === 'scroll') return false;
         return true;
       }
 
@@ -641,6 +640,13 @@
           window.scrollTo({ top: 0, behavior: 'auto' });
         }
 
+        const brandHomeEl = document.getElementById('brandHomeBtn');
+        if (brandHomeEl) {
+          const isHome = activeSection === 'scroll';
+          brandHomeEl.classList.toggle('is-active', isHome);
+          if (isHome) brandHomeEl.setAttribute('aria-current', 'page');
+          else brandHomeEl.removeAttribute('aria-current');
+        }
         document.querySelectorAll('#v2NavPills .v2-nav-item').forEach(btn => {
           const isAct = btn.getAttribute('data-section') === activeSection;
           btn.classList.toggle('is-active', isAct);
@@ -731,6 +737,7 @@
         const o = opts || {};
         let norm = String(sectionId || 'scroll').toLowerCase();
         if (norm === 'inicio') norm = 'scroll';
+        if (norm === 'equipo') norm = 'nosotros';
         const target = SECTIONS.includes(norm) ? norm : 'scroll';
 
         if (isTransitioning && !o.force) return;
@@ -1555,6 +1562,7 @@
         }
         let lower = raw.toLowerCase();
         if (lower === 'inicio') lower = 'scroll';
+        if (lower === 'equipo') lower = 'nosotros';
         if (SECTIONS.includes(lower)) {
           go(lower, { updateHash: false, scrollTop: !isInitial, force: isInitial });
           return;
@@ -1644,14 +1652,22 @@
         const initialRawHash = decodeURIComponent((location.hash || '').replace(/^#/, '').trim()).toLowerCase();
         let introSeen = false;
         try { introSeen = sessionStorage.getItem(INTRO_KEY) === '1'; } catch (e) {}
+        const skipStudioIntro = window.self !== window.top && location.search.indexOf('nointro=1') !== -1;
         const hasNonScrollHash = initialRawHash !== '' && initialRawHash !== 'scroll' && initialRawHash !== 'inicio';
-        if (!introSeen && !hasNonScrollHash && !reducedMotion) {
+        if (!introSeen && !hasNonScrollHash && !reducedMotion && !skipStudioIntro) {
           showIntro(false);
         } else {
           dismissIntro(true);
         }
 
         // Navegación principal editorial
+        const brandHomeEl = document.getElementById('brandHomeBtn');
+        if (brandHomeEl) {
+          const isHome = activeSection === 'scroll';
+          brandHomeEl.classList.toggle('is-active', isHome);
+          if (isHome) brandHomeEl.setAttribute('aria-current', 'page');
+          else brandHomeEl.removeAttribute('aria-current');
+        }
         document.querySelectorAll('#v2NavPills .v2-nav-item').forEach(btn => {
           btn.addEventListener('click', () => {
             if (window.POSMO_AUDIO) window.POSMO_AUDIO.click();
