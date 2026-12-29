@@ -17,7 +17,7 @@
   var masterBus = null;
   var masterLevel = 0.85;
   var noiseBuf = null;
-  var enabled = true;
+  var enabled = false;
   var unlocked = false;
   var reducedMotion = false;
 

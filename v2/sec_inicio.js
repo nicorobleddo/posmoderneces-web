@@ -429,7 +429,7 @@
       '    width: 100%;',
       '    max-width: 100vw;',
       '    overflow-x: hidden;',
-      '    padding: 16px 12px 56px;',
+      '    padding: calc(var(--topbar-h) + 16px) 12px 56px;',
       '    background: #FFFFFF;',
       '  }',
       '  .scr-mobile.is-list-mode {',
@@ -1292,6 +1292,13 @@
       }
     };
 
+    var onScrResize = function () {
+      defaultZoom = window.innerWidth < 768 ? 0.62 : 1;
+      var cl = clampPos(curX, curY, curZoom);
+      curX = cl.x; curY = cl.y; targetX = cl.x; targetY = cl.y;
+      applyTransforms();
+    };
+    window.addEventListener('resize', onScrResize);
     shell.addEventListener('pointerdown', onPointerDown);
     shell.addEventListener('pointerover', onPointerOver);
     window.addEventListener('pointermove', onPointerMove);
@@ -1306,6 +1313,7 @@
       stopLoop();
       stopGlide();
       stopBadgeRaf();
+      window.removeEventListener('resize', onScrResize);
       shell.removeEventListener('pointerdown', onPointerDown);
       shell.removeEventListener('pointerover', onPointerOver);
       window.removeEventListener('pointermove', onPointerMove);

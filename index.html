@@ -87,7 +87,6 @@
 
       <div class="v2-mobile-tools">
         <button type="button" class="v2-util-btn" id="btnSumateMobile">Sumate</button>
-        <button type="button" class="v2-util-btn is-on" id="btnSoundToggleMobile" aria-pressed="true">Audio</button>
       </div>
     </div>
 
@@ -116,7 +115,6 @@
 
       <div class="v2-topbar-utils">
         <span class="v2-clock" id="v2BaClock" aria-label="Hora en Buenos Aires">BS AS --:--</span>
-        <button type="button" class="v2-util-btn is-on" id="btnSoundToggle" aria-pressed="true" title="Activar o silenciar efectos táctiles">Audio</button>
       </div>
     </div>
   </header>
@@ -1137,14 +1135,42 @@
             ? `<blockquote class="v2-voc-fs-quote">${escapeHtml(item.citaDestacada)}</blockquote>`
             : '';
 
-          const blocksHtml = Array.isArray(item.bloques) && item.bloques.length
-            ? `<div class="v2-voc-fs-acts">${item.bloques.map((b, idx) => `
+          let blocksHtml = '';
+          if (Array.isArray(item.secciones) && item.secciones.length) {
+            const tocItems = item.secciones
+              .map((sec, sIdx) => sec && sec.tipo === 'subtitulo' ? { id: 'voc-sec-' + sIdx, texto: sec.texto } : null)
+              .filter(Boolean);
+            const tocHtml = tocItems.length > 1
+              ? `<nav class="v2-voc-fs-toc" aria-label="Índice del artículo">${tocItems.map(t => `<a href="#${t.id}">${escapeHtml(t.texto)}</a>`).join('')}</nav>`
+              : '';
+            const renderedSecs = item.secciones.map((sec, sIdx) => {
+              if (!sec || !sec.tipo) return '';
+              if (sec.tipo === 'subtitulo') {
+                return `<h2 class="v2-voc-fs-h2" id="voc-sec-${sIdx}">${escapeHtml(sec.texto || '')}</h2>`;
+              }
+              if (sec.tipo === 'parrafo') {
+                return `<p class="v2-voc-fs-p">${escapeHtml(sec.texto || '')}</p>`;
+              }
+              if (sec.tipo === 'cita') {
+                return `<blockquote class="v2-voc-fs-cite"><p>“${escapeHtml(sec.texto || '')}”</p>${(sec.autor || sec.fuente) ? `<footer>— ${escapeHtml([sec.autor, sec.fuente].filter(Boolean).join(' · '))}</footer>` : ''}</blockquote>`;
+              }
+              if (sec.tipo === 'dato') {
+                return `<div class="v2-voc-fs-kpi"><div class="v2-voc-fs-kpi-num">${escapeHtml(sec.cifra || '')}</div><div><strong>${escapeHtml(sec.etiqueta || '')}</strong>${sec.detalle ? `<p style="margin-top:4px;font-size:13.5px;opacity:0.82;">${escapeHtml(sec.detalle)}</p>` : ''}</div></div>`;
+              }
+              if (sec.tipo === 'tabla' && Array.isArray(sec.columnas) && Array.isArray(sec.filas)) {
+                return `<div class="v2-voc-fs-table-wrap"><table class="v2-voc-fs-table">${sec.titulo ? `<caption style="text-align:left;padding:10px 12px;font-weight:600;font-size:12px;">${escapeHtml(sec.titulo)}</caption>` : ''}<thead><tr>${sec.columnas.map(c => `<th>${escapeHtml(c)}</th>`).join('')}</tr></thead><tbody>${sec.filas.map(row => `<tr>${(Array.isArray(row) ? row : []).map(cell => `<td>${escapeHtml(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+              }
+              return '';
+            }).join('');
+            blocksHtml = tocHtml + renderedSecs;
+          } else if (Array.isArray(item.bloques) && item.bloques.length) {
+            blocksHtml = `<div class="v2-voc-fs-acts">${item.bloques.map((b, idx) => `
                 <div class="v2-voc-fs-act">
                   <span class="v2-voc-fs-act-num">${String(idx + 1).padStart(2, '0')}</span>
                   <p>${escapeHtml(b)}</p>
                 </div>
-              `).join('')}</div>`
-            : '';
+              `).join('')}</div>`;
+          }
 
           const rawTitle = String(item.titulo || '');
           const rawInv = String(item.invitado || item.persona || '');
@@ -1561,6 +1587,10 @@
           return;
         }
         let lower = raw.toLowerCase();
+        if (lower === 'sumate') {
+          go('nosotros', { focusAnchor: 'sumate', updateHash: false, scrollTop: false, force: isInitial });
+          return;
+        }
         if (lower === 'inicio') lower = 'scroll';
         if (lower === 'equipo') lower = 'nosotros';
         if (SECTIONS.includes(lower)) {

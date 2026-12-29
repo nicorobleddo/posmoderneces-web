@@ -179,7 +179,7 @@
       '  display: inline-block;',
       '  vertical-align: top;',
       '  overflow: hidden;',
-      '  padding-right: 2px;',
+      '  padding-right: 0;',
       '}',
       '.rw-text {',
       '  display: inline-block;',

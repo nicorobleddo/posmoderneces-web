@@ -553,13 +553,14 @@
       '        <h2 class="sec-obr-masonry-title">Archivo completo</h2>',
       '        <div class="sec-obr-filters" id="obrFilters" role="group" aria-label="Filtrar obras por eje">',
                ejes.map(function (e, i) {
-                 return '<button type="button" class="sec-obr-filter-btn' + (i === 0 ? ' is-active' : '') + '" data-obr-filter="' + esc(e) + '">' + esc(e) + '</button>';
+                 return '<button type="button" class="sec-obr-filter-btn' + (i === 0 ? ' is-active' : '') + '" data-obr-filter="' + esc(e) + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '">' + esc(e) + '</button>';
                }).join(''),
       '        </div>',
       '      </div>',
       '      <div class="sec-obr-masonry-grid" id="obrMasonryGrid">',
              masonryCardsHtml,
       '      </div>',
+      '      <div class="sec-obr-empty" id="obrEmptyMsg" style="display:none;padding:24px;border:1px solid rgba(18,18,17,0.2);font-size:14px;">No hay obras cargadas para este eje todavía.</div>',
       '    </section>',
 
       '    <aside class="sec-obr-latest" id="obrLatestCol" aria-label="Últimas obras publicadas">',
@@ -707,8 +708,9 @@
       var now = Date.now();
       if (now - lastStepAt < 140) return;
 
+      if ((wheelAccum > 0 && dy < 0) || (wheelAccum < 0 && dy > 0)) wheelAccum = 0;
       wheelAccum += dy;
-      if (Math.abs(wheelAccum) >= 44) {
+      if (Math.abs(wheelAccum) >= 30) {
         var dir = wheelAccum > 0 ? 1 : -1;
         wheelAccum = 0;
         lastStepAt = now;
@@ -783,16 +785,24 @@
     }
 
     var filterBtns = Array.prototype.slice.call(root.querySelectorAll('[data-obr-filter]'));
+    var emptyMsg = root.querySelector('#obrEmptyMsg');
     filterBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         audio('click');
         var eje = btn.getAttribute('data-obr-filter');
-        filterBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+        filterBtns.forEach(function (b) {
+          var isAct = b === btn;
+          b.classList.toggle('is-active', isAct);
+          b.setAttribute('aria-pressed', String(isAct));
+        });
         var applyFilter = function () {
+          var shown = 0;
           mCards.forEach(function (mc) {
             var show = eje === 'Todas' || mc.getAttribute('data-eje') === eje;
             mc.style.display = show ? '' : 'none';
+            if (show) shown += 1;
           });
+          if (emptyMsg) emptyMsg.style.display = shown === 0 ? 'block' : 'none';
           if (window.POSMO_V2) window.POSMO_V2.refreshMotion();
         };
         if (gsap && masonryGrid && !isReduced()) {

@@ -21,12 +21,15 @@ window.POSMODERNECES_WEB = {
 
   resumenPendientes() {
     const itemsArr = Array.isArray(this.items) ? this.items : [];
+    const itemIdSet = new Set(itemsArr.map(i => i.id));
     const vocesArr = Array.isArray(this.vocesCarrusel) ? this.vocesCarrusel : [];
     const muroTits = [];
     if (Array.isArray(this.ahoraMuro)) {
       this.ahoraMuro.forEach(m => {
         if (m && Array.isArray(m.titulares)) {
-          m.titulares.forEach(t => muroTits.push(t));
+          m.titulares.forEach(t => {
+            if (!t.itemId || !itemIdSet.has(t.itemId)) muroTits.push(t);
+          });
         }
       });
     }

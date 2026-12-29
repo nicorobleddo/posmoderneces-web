@@ -2044,6 +2044,7 @@ body[data-section="scroll"] .v2-stage {
 
 .v2-gallery.loupe-on {
   cursor: zoom-out;
+  touch-action: none;
 }
 
 .v2-gallery.loupe-on .v2-gallery-slide.is-current img,
@@ -2637,55 +2638,116 @@ html[data-photo-mode="hover-color"] .v2-modal.is-fullscreen img {
   filter: contrast(1.03) !important;
 }
 
-html[data-photo-mode="obras-color"] body[data-section="obras"] img,
+html[data-photo-mode="obras-color"] .sec-obr-photo,
 html[data-photo-mode="obras-color"] .v2-obra-fs-media img,
 html[data-photo-mode="obras-color"] .scr-card[data-scr-cat="obras"] img {
-  filter: contrast(1.03) !important;
+  filter: none !important;
 }
 
 html[data-photo-mode="full-color"] img {
   filter: contrast(1.02) !important;
 }
 
-/* Corte de Pantalla 2 (#sumate) en Nosotros: Carbón vs Cobalto vivo desde Studio */
-html[data-nos-s2="cobalt"] .sec-nos-s2 {
-  background: var(--cobalt) !important;
-  color: #FFFFFF !important;
-}
-html[data-nos-s2="cobalt"] body[data-section="nosotros"].nos-contrast-dark {
-  --shell-bg: var(--cobalt);
-  --shell-bg-translucent: rgba(29, 78, 216, 0.94);
-  --shell-surface: #173FB0;
-  --shell-ink: #FFFFFF;
-  --shell-muted: #DCE6FF;
-  --shell-line: rgba(255, 255, 255, 0.24);
-  --shell-line-strong: rgba(255, 255, 255, 0.5);
-  --shell-inv-bg: #FFFFFF;
-  --shell-inv-fg: var(--cobalt);
-}
-
-/* Acento cromático WCAG AA controlado (Tanda 3 · 10% máximo) */
-html[data-accent-mode]:not([data-accent-mode="bw"]) .v2-nav-item.is-active,
-html[data-accent-mode]:not([data-accent-mode="bw"]) .voc-bw-card:hover,
-html[data-accent-mode]:not([data-accent-mode="bw"]) .voc-bw-card:focus-visible,
-html[data-accent-mode]:not([data-accent-mode="bw"]) .sec-aho-hook:hover,
-html[data-accent-mode]:not([data-accent-mode="bw"]) .sec-aho-hook:focus-visible {
-  background: var(--accent-live);
-  color: var(--accent-live-fg);
-  border-color: var(--accent-live);
-}
-
-html[data-accent-mode]:not([data-accent-mode="bw"]) .v2-ahora-bar-real {
-  background: var(--green);
-}
-
-html[data-accent-mode]:not([data-accent-mode="bw"]) .v2-brand-btn circle,
-html[data-accent-mode]:not([data-accent-mode="bw"]) .intro-mark circle {
-  fill: var(--jano-eye-live);
-}
-
 html[data-cad-cursor="0"] .v2-cad-cursor {
   display: none !important;
+}
+
+/* Renderer multi-bloque para artículos largos en Voces (ej. Nota #01 de 1.800 palabras) */
+.v2-voc-fs-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 0 18px;
+  margin-bottom: 20px;
+  border-top: 1px solid rgba(18, 18, 17, 0.14);
+  border-bottom: 1px solid rgba(18, 18, 17, 0.14);
+}
+.v2-voc-fs-toc a {
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 4px 9px;
+  border: 1px solid rgba(18, 18, 17, 0.24);
+  color: inherit;
+}
+.v2-voc-fs-toc a:hover {
+  background: var(--t3-state-bg, #121211);
+  color: var(--t3-state-fg, #FFFFFF);
+  border-color: var(--t3-state-bg, #121211);
+}
+.v2-voc-fs-h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin: 34px 0 14px;
+  scroll-margin-top: 24px;
+}
+.v2-voc-fs-p {
+  font-size: 15.5px;
+  line-height: 1.72;
+  margin-bottom: 16px;
+  max-width: 64ch;
+}
+.v2-voc-fs-cite {
+  margin: 24px 0;
+  padding: 16px 20px;
+  border-left: 3px solid var(--t3-accent, #121211);
+  background: var(--t3-band, #FAF9F6);
+}
+.v2-voc-fs-cite p {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+.v2-voc-fs-cite footer {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.75;
+}
+.v2-voc-fs-kpi {
+  margin: 24px 0;
+  padding: 18px 20px;
+  border: 1.5px solid var(--t3-border, #121211);
+  background: var(--t3-card, #FFFFFF);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 20px;
+  align-items: baseline;
+}
+.v2-voc-fs-kpi-num {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(28px, 3.6vw, 42px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.v2-voc-fs-table-wrap {
+  margin: 24px 0;
+  overflow-x: auto;
+  border: 1px solid var(--t3-border, #121211);
+  -webkit-overflow-scrolling: touch;
+}
+.v2-voc-fs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 440px;
+}
+.v2-voc-fs-table th,
+.v2-voc-fs-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid rgba(18, 18, 17, 0.14);
+}
+.v2-voc-fs-table th {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--t3-band, #FAF9F6);
 }
 
 /* ============================================================================
