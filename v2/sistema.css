@@ -1465,6 +1465,22 @@ body[data-section="scroll"] .v2-stage {
   max-width: 62ch;
 }
 
+.v2-ahora-source-link {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.v2-ahora-source-link:hover,
+.v2-ahora-source-link:focus-visible {
+  background: var(--t3-state-bg, #121211);
+  color: var(--t3-state-fg, #FFFFFF);
+  text-decoration: none;
+}
+
 .v2-ahora-fs-nav {
   margin-top: 40px;
   padding-top: 20px;

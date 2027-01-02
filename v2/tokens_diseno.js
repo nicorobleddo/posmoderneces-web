@@ -6,7 +6,7 @@
    ============================================================================ */
 window.POSMO_TOKENS = {
   "version": "2.0",
-  "updatedAt": "2026-12-28",
+  "updatedAt": "2027-01-02",
   "preset": "bw",
   "colors": {
     "bg": "#FFFFFF",
@@ -67,6 +67,17 @@ window.POSMO_TOKENS_RUNTIME = function () {
   var SECTIONS = ['scroll', 'obras', 'voces', 'ahora', 'nosotros'];
   var ROLE_KEYS = ['bg', 'band', 'card', 'cardAlt', 'cardDark', 'cardDarkFg', 'text', 'muted', 'border', 'accent', 'accentFg', 'stateBg', 'stateFg', 's2Bg', 's2Fg'];
   var headObs = null;
+
+  function isVeryDarkHex(hex) {
+    var h = String(hex || '#121211').replace('#', '').trim();
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    if (h.length !== 6) return true;
+    var r = parseInt(h.slice(0, 2), 16) / 255;
+    var g = parseInt(h.slice(2, 4), 16) / 255;
+    var b = parseInt(h.slice(4, 6), 16) / 255;
+    if (isNaN(r) || isNaN(g) || isNaN(b)) return true;
+    return (0.2126 * r + 0.7152 * g + 0.0722 * b) < 0.14;
+  }
 
   function hexToRgba(hex, alpha) {
     var h = String(hex || '#121211').replace('#', '').trim();
@@ -161,11 +172,14 @@ window.POSMO_TOKENS_RUNTIME = function () {
       }
     });
 
+    var introEyeFill = isVeryDarkHex(base.accent) ? '#FAF9F6' : 'var(--t3-accent)';
+
     css.push([
       'html,body{background:var(--t3-bg);color:var(--t3-text);}',
       '.v2-brand-btn,.v2-nav-bar,.v2-collab-cluster,.v2-topbar-utils,.v2-mobile-tools{background:var(--t3-bg-t);color:var(--t3-text);border-color:var(--t3-border);}',
       '.v2-brand-btn.is-active,.v2-brand-btn:hover,.v2-nav-item.is-active,.v2-collab-cluster:hover,.v2-util-btn:hover{background:var(--t3-state-bg);color:var(--t3-state-fg);border-color:var(--t3-state-bg);}',
-      '.v2-brand-btn circle,.intro-mark circle{fill:var(--t3-accent);}',
+      '.v2-brand-btn circle{fill:var(--t3-accent);}',
+      '.intro-mark circle{fill:' + introEyeFill + ';}',
       '.v2-brand-btn.is-active circle,.v2-brand-btn:hover circle{fill:var(--t3-state-fg);}',
       /* SCROLL */
       '.scr-shell{background-color:var(--t3-band);background-image:radial-gradient(var(--t3-dot) 1px,transparent 1px);}',

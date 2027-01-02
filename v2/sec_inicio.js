@@ -522,11 +522,11 @@
       /* ANILLO EXTERIOR (360°) */
       { kind: 'obra', id: 'obra-02-tigre-madera', x: 330, y: 570, w: 330, photoH: 195, core: false, depth: 0.98 },
       { kind: 'voz-bim', id: 'voces-002-bim-remoto', x: 325, y: 980, w: 340, core: false, depth: 1.02 },
-      { kind: 'ahora', obj: flatAhora[6], x: 740, y: 245, w: 315, core: false, depth: 1.00 },
+      { kind: 'ahora', obj: flatAhora[2], x: 740, y: 245, w: 315, core: false, depth: 1.00 },
       { kind: 'voz-face', face: faces[1], x: 1135, y: 105, w: 300, photoH: 145, core: false, depth: 0.98 },
       { kind: 'obra', id: 'obra-04-barracas-galpon', x: 1890, y: 450, w: 330, photoH: 190, core: false, depth: 0.98 },
       { kind: 'voz-face', face: faces[2], x: 1895, y: 810, w: 295, photoH: 145, core: false, depth: 0.98 },
-      { kind: 'ahora', obj: flatAhora[7], x: 1095, y: 1245, w: 315, core: false, depth: 1.00 },
+      { kind: 'ahora', obj: flatAhora[4], x: 1095, y: 1245, w: 315, core: false, depth: 1.00 },
       { kind: 'voz-quote', face: faces[5], x: 1875, y: 1215, w: 310, core: false, depth: 1.02 }
     ];
 

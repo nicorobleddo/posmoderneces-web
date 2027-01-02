@@ -10,7 +10,7 @@
 window.POSMODERNECES_WEB = {
   meta: {
     version: 'v1.0',
-    ultimaActualizacion: '2026-12-26',
+    ultimaActualizacion: '2027-01-02',
     dominioObjetivo: 'posmoderneces.ar',
     slidesUrl: 'https://docs.google.com/presentation/d/1cw3Gf-nUZ-2c6veHAtVZ-6J9gsbzqTGgE5_0Y3e3CRY/edit',
     contacto: {
@@ -594,90 +594,144 @@ window.POSMODERNECES_WEB = {
     },
 
     /* ========================================================================
-       11–14 · AHORA (4 notas IA/coyuntura con Termómetro interactivo)
+       N1–N6 · AHORA (6 noticias reales y verificadas · Lanzamiento Enero 2027)
        ======================================================================== */
     {
-      id: 'ahora-01-agentes-privacidad',
-      num: '11',
+      id: 'ahora-01-venecia-2027',
+      num: 'N1',
       cat: 'ahora',
       catLabel: 'Ahora',
-      eje: 'IA y tecnología',
-      estado: 'maqueta',
-      avisoMaqueta: 'MAQUETA · Nota en redacción; cargar fuente primaria verificada antes de publicar',
+      eje: 'Sociedad y política',
+      estado: 'real',
+      avisoMaqueta: null,
       colDesktop: 0,
       tipo: 'ahora-ia',
-      superficie: 'c-vermilion',
-      titulo: 'Agentes autónomos y privacidad documental en estudios chicos',
-      subtitulo: 'Tema 2027 · Ciberseguridad y documentación sensible',
-      datoIndice: 'Termómetro IA · 82% cambio real',
+      superficie: 'c-cobalt',
+      titulo: 'Patagonia a Venecia 2027: el pabellón que pregunta quién hace la arquitectura',
+      fecha: '18/12/2026',
+      etiqueta: 'Bienal de Venecia',
+      subtitulo: 'Bienal de Venecia · 18/12/2026',
+      datoIndice: 'Bienal de Venecia · 18/12/2026',
       conflictoVinculo: null,
-      resumen: 'Agentes autónomos ya auditan código y detectan brechas de seguridad en entornos empresariales, mientras muchos estudios suben pliegos licitatorios, planos y presupuestos de clientes a herramientas externas sin protocolo mínimo.',
-      queCambia: 'Los equipos necesitan definir antes de cargar pliegos qué planos, presupuestos y datos de comitentes pueden salir del servidor local. Anonimizar planillas y revisar cláusulas de confidencialidad pasa a ser una rutina semanal de estudio.',
-      realPct: 82,
-      fuentePrimaria: 'Pendiente de enlace a informe primario de seguridad documental y fecha antes de pasar a real.'
+      resumen: 'El proyecto "Inventario", de los arquitectos patagónicos Miguel Buscazzo (Allen, Río Negro) y Santiago Giuliani (Neuquén), ganó entre 54 propuestas el concurso abierto para representar a Argentina en la 20.ª Exposición Internacional de Arquitectura de la Bienal de Venecia (8 de mayo al 21 de noviembre de 2027). En sintonía con el lema general de la muestra, corre el foco del edificio terminado como objeto aislado hacia una pregunta incómoda: qué constituye la arquitectura y quiénes participan de verdad en su producción (incluidos quienes investigan, enseñan y documentan).',
+      queCambia: 'La discusión federal entra en la vidriera internacional principal del año y legitima abrir el registro hacia los oficios, la investigación y la docencia detrás de la obra construida. Sirve también como contexto directo para conversar con estudios argentinos que presentaron propuestas al concurso.',
+      realPct: 76,
+      fuentePrimaria: 'Secretaría de Cultura / Cancillería Argentina (argentina.gob.ar, 18/12/2026) — https://argentina.gob.ar/noticias/la-secretaria-de-cultura-anuncia-el-proyecto-que-representara-al-pais-en-la-20a-exposicion'
     },
 
     {
-      id: 'ahora-02-render-bait',
-      num: '12',
+      id: 'ahora-02-datacenters-argentina',
+      num: 'N2',
+      cat: 'ahora',
+      catLabel: 'Ahora',
+      eje: 'IA y tecnología',
+      estado: 'real',
+      avisoMaqueta: null,
+      colDesktop: 1,
+      tipo: 'ahora-ia',
+      superficie: 'c-vermilion',
+      titulo: '10 gigantes se alían para traer data centers a Argentina: quién discute el territorio',
+      fecha: '29/12/2026',
+      etiqueta: 'Infraestructura IA',
+      subtitulo: 'Infraestructura IA · 29/12/2026',
+      datoIndice: 'Infraestructura IA · 29/12/2026',
+      conflictoVinculo: null,
+      resumen: 'Diez empresas del sector (entre ellas SkyOnline, Cirion, Telecom, G2K, DCD, Claro, Nextream, Sencinet, Kyndryl y DatacenterDynamics) avanzan en la inscripción ante IGJ de la Asociación de Centros de Datos de la Argentina para lanzar oficialmente en marzo de 2027. Mientras el debate local en arquitectura sigue concentrado en el render con IA, la infraestructura física que sostiene esos modelos —galpones de alta potencia sin ventanas, ductos y consumo energético— ya busca marco institucional en el país. En el Cono Sur, donde hubo discusión ambiental previa (como en Google Canelones, Uruguay, operativo desde diciembre de 2026), los proyectos tuvieron que rediseñarse hacia enfriamiento por aire en circuito cerrado.',
+      queCambia: 'La IA deja de discutirse solo como software de estudio y pasa a leerse como tipología física y territorial. Diferenciar anuncios en negociación de obras ya operativas —y exigir datos de energía y refrigeración— vuelve imprescindible la mirada arquitectónica y urbana sobre esta nueva infraestructura.',
+      realPct: 84,
+      fuentePrimaria: 'La Nación (29/12/2026, con referencias al memorándum de octubre 2026) — https://www.lanacion.com.ar/economia/IA/las-empresas-de-centros-de-datos-se-aliaron-en-la-argentina-que-buscan-y-cuales-son-los-desafios-del-nid29122026/'
+    },
+
+    {
+      id: 'ahora-03-costo-m2-caba',
+      num: 'N3',
+      cat: 'ahora',
+      catLabel: 'Ahora',
+      eje: 'Economía y oficio',
+      estado: 'real',
+      avisoMaqueta: null,
+      colDesktop: 2,
+      tipo: 'ahora-ia',
+      superficie: 'c-bone',
+      titulo: 'Construir en CABA ya roza $1,7 millones por m² (y falta el m² vendible)',
+      fecha: '19/11/2026 · CPAU dic. 2026',
+      etiqueta: 'Costos de obra',
+      subtitulo: 'Costos de obra · 19/11/2026 · CPAU dic. 2026',
+      datoIndice: 'Costos de obra · $1.689.116/m² CABA',
+      conflictoVinculo: null,
+      resumen: 'Según el informe del Instituto de Estadística y Censos de la Ciudad (IDECBA, octubre 2026, publicado el 19 de noviembre), el costo promedio de construcción en CABA llegó a $1.689.116/m² (+31,2% interanual), con modelos que van de $1.576.681/m² (edificio sencillo) a $1.960.662/m² (confortable). El Consejo Profesional de Arquitectura y Urbanismo (CPAU) publicó además en diciembre su tabla actualizada de índices de referencia. La cifra oficial deja afuera tierra, incidencias comerciales y honorarios profesionales, por lo que confundir m² cubierto con m² vendible distorsiona presupuestos desde la primera reunión.',
+      queCambia: 'Cotizar o discutir honorarios frente a un comitente exige separar costo directo de obra, superficies comunes y costo total vendible, apoyando cada presupuesto en índices fechados y en la Calculadora de Honorarios CPAU en lugar de números de pasillo.',
+      realPct: 94,
+      fuentePrimaria: 'Índices CPAU Diciembre 2026 (PDF oficial) — https://static.cpau.org/.newsite/servicios/biblioteca/dsi/2026/%C3%ADndices/12.IC-Dic_2026.pdf · Datos IDECBA relevados en Primer Ladrillo (17/11/2026, rev. 22/11/2026) — https://primerladrillo.com.ar/nota/costo-construccion-m2-caba-julio-2026-idecba-1584840-por-metro-cuadrado-tipos-de-edificio'
+    },
+
+    {
+      id: 'ahora-04-riba-ia-2026',
+      num: 'N4',
+      cat: 'ahora',
+      catLabel: 'Ahora',
+      eje: 'IA y tecnología',
+      estado: 'real',
+      avisoMaqueta: null,
+      colDesktop: 3,
+      tipo: 'ahora-ia',
+      superficie: 'c-violet',
+      titulo: '74% de los estudios ya usa IA, pero solo 17% cree que diseña mejor',
+      fecha: '22/07/2026 · balance dic. 2026',
+      etiqueta: 'Adopción IA',
+      subtitulo: 'Adopción IA · 22/07/2026 · balance dic. 2026',
+      datoIndice: 'Adopción IA · RIBA 74% uso / 17% diseño',
+      conflictoVinculo: null,
+      resumen: 'El tercer relevamiento anual del Royal Institute of British Architects (RIBA AI Report 2026, Reino Unido) marca un salto de adopción del 59% (2025) al 74% (2026). El 75% de los estudios reporta mayor productividad y el 57% retorno positivo, pero apenas el 17% considera que sus proyectos mejoraron gracias a la IA. Además, el 59% prevé reducciones de personal y el 61% advierte que automatizar tareas iniciales dificulta que los arquitectos jóvenes adquieran oficio base. En paralelo, el balance anual de The Envelope (diciembre 2026) destaca que la detección de elementos en planos por IA saltó de 62% a 92% en un trimestre.',
+      queCambia: 'Es el aterrizaje directo en Web del Posteo #01 -> AHORA: el riesgo inmediato para quienes recién ingresan al oficio no es que una máquina reemplace la dirección de obra, sino que el mercado reduzca el espacio de aprendizaje inicial mientras prioriza velocidad sobre criterio proyectual.',
+      realPct: 74,
+      fuentePrimaria: 'RIBA (riba.org, 22/07/2026) — https://riba.org/news/ai-adoption-reaches-tipping-point-across-uk-architecture · Balance diciembre 2026 (The Envelope) — https://theenvelopeai.substack.com/p/2026-in-six-charts-2027-in-five-predictions'
+    },
+
+    {
+      id: 'ahora-05-oficinas-microcentro',
+      num: 'N5',
       cat: 'ahora',
       catLabel: 'Ahora',
       eje: 'Construcción',
-      estado: 'maqueta',
-      avisoMaqueta: 'MAQUETA · Nota en redacción; sumar caso comparado con corte 1:20 real',
+      estado: 'real',
+      avisoMaqueta: null,
+      colDesktop: 0,
+      tipo: 'ahora-ia',
+      superficie: 'c-bone',
+      titulo: 'Faltan departamentos en Buenos Aires y sobran pisos de oficinas vacías: qué traba el pase',
+      fecha: '30/10/2026',
+      etiqueta: 'Reciclaje urbano',
+      subtitulo: 'Reciclaje urbano · 30/10/2026',
+      datoIndice: 'Reciclaje urbano · +300.000 m² vacantes',
+      conflictoVinculo: null,
+      resumen: 'Mientras el centro porteño arrastra una vacancia de oficinas Clase B y C superior al 20% (+300.000 m² vacantes frente a ~13% en Clase A), el pasaje hacia vivienda choca contra tres barreras concretas: reglamentos de copropiedad, zonificación y escala financiera de reconvertir plantas profundas de los años 60 a 90. En la Legislatura porteña se presentó un nuevo proyecto de ley para impulsar vivienda asequible mediante reconversión en Microcentro (12/06/2026), y en paralelo algunos consorcios y propietarios ensayan reconversiones puntuales por piso (30/10/2026).',
+      queCambia: 'Esta ficha abre la agenda de reciclaje urbano en Ahora y cruza directamente con el ensayo largo de Dante Guastavino previsto para Voces en febrero de 2027 (reconversión de oficinas en CABA, referencias de Brasil y "La guerra de los lugares" de Raquel Rolnik).',
+      realPct: 88,
+      fuentePrimaria: 'Proyecto de Ley Legislatura CABA (12/06/2026) — https://parlamentaria.legislatura.gob.ar/pages/download.aspx?IdDoc=224636 · Cobertura caso Microcentro en La Nación (30/10/2026) — https://www.lanacion.com.ar/propiedades/inmuebles-comerciales/la-impensada-decision-que-tomaron-los-duenos-de-un-edificio-de-oficinas-del-microcentro-nid30102026'
+    },
+
+    {
+      id: 'ahora-06-madera-clt-corrientes',
+      num: 'N6',
+      cat: 'ahora',
+      catLabel: 'Ahora',
+      eje: 'Construcción',
+      estado: 'real',
+      avisoMaqueta: null,
       colDesktop: 2,
       tipo: 'ahora-ia',
-      superficie: 'c-cobalt',
-      titulo: 'La brecha del render-bait frente al corte constructivo 1:20',
-      subtitulo: 'Tema 2027 · Imagen prometida vs. corte constructivo 1:20',
-      datoIndice: 'Termómetro IA · 76% cambio real',
+      superficie: 'c-green',
+      titulo: 'Arranca la madera estructural industrial en Corrientes: ¿llega a obras en Buenos Aires?',
+      fecha: '26/08/2026 · puesta en marcha anunciada fin 2026 / inicio 2027',
+      etiqueta: 'Madera CLT',
+      subtitulo: 'Madera CLT · 26/08/2026 · puesta en marcha anunciada fin 2026 / inicio 2027',
+      datoIndice: 'Madera CLT · Virasoro, Corrientes',
       conflictoVinculo: null,
-      resumen: 'El render es una herramienta clave de proyecto y comunicación cuando responde a geometría construida y presupuesto verificado. El problema aparece en el "render-bait": piezas hiperatmosféricas que prometen soluciones imposibles de ejecutar con el pliego licitado.',
-      queCambia: 'El render sigue cumpliendo una función valiosa para evaluar espacio y materialidad, siempre que acompañe un detalle verificable. Exigir cortes 1:20 y presupuesto de mantenimiento junto a cada pieza comercial frena promesas inviables en obra.',
-      realPct: 76,
-      fuentePrimaria: 'Pendiente de documentación comparada de concursos y obras locales antes de pasar a real.'
-    },
-
-    {
-      id: 'ahora-03-bim-planillas',
-      num: '13',
-      cat: 'ahora',
-      catLabel: 'Ahora',
-      eje: 'IA y tecnología',
-      estado: 'maqueta',
-      avisoMaqueta: 'MAQUETA · Nota en redacción; validar prueba cronometrada en estudio local',
-      colDesktop: 3,
-      tipo: 'ahora-ia',
-      superficie: 'c-bone',
-      titulo: 'Planillas BIM y cómputos automáticos comprimidos en minutos',
-      subtitulo: 'Tema 2027 · Compresión de documentación ejecutiva base',
-      datoIndice: 'Termómetro IA · 88% cambio real',
-      conflictoVinculo: null,
-      resumen: 'La nueva camada de integraciones sobre modelos BIM comprime horas completas de extracción de planillas, carpinterías y cómputos repetitivos. El impacto directo recae sobre los honorarios facturados por hora de dibujo y sobre las tareas de ingreso al estudio.',
-      queCambia: 'Las rutinas conectadas a modelos BIM reducen drásticamente el tiempo de extracción de carpinterías, aberturas y planillas de locales. El rol inicial pasa de cargar datos repetitivos a auditar consistencia constructiva del modelo.',
-      realPct: 88,
-      fuentePrimaria: 'Pendiente de registro cronometrado verificable y documentación técnica de plugins BIM antes de pasar a real.'
-    },
-
-    {
-      id: 'ahora-04-post-render-foto',
-      num: '14',
-      cat: 'ahora',
-      catLabel: 'Ahora',
-      eje: 'IA y tecnología',
-      estado: 'maqueta',
-      avisoMaqueta: 'MAQUETA · Nota en redacción; cruzar con entrevistas a fotógrafos y visualizadores',
-      colDesktop: 1,
-      tipo: 'ahora-ia',
-      superficie: 'c-bone',
-      titulo: 'Post render: peso documental de la obra habitada frente a la imagen sintética',
-      subtitulo: 'Tema 2027 · Del precedente de 1839 a la imagen sintética',
-      datoIndice: 'Termómetro IA · 71% cambio real',
-      conflictoVinculo: null,
-      resumen: 'Cuando producir una imagen convincente en segundos tiende a costo cero, la visualización conserva su lugar como herramienta de proyecto pero deja de ser prueba suficiente de calidad edilicia. El registro documental de obra construida y habitada recupera peso probatorio.',
-      queCambia: 'Cuando producir visualizaciones de alto impacto baja a pocos segundos, las imágenes previas a obra pierden capacidad probatoria por sí solas. Registrar obras terminadas, uso cotidiano y desgaste material vuelve a ser central para la credibilidad del estudio.',
-      realPct: 71,
-      fuentePrimaria: 'Pendiente de entrevistas primarias a fotógrafos de arquitectura y visualizadores antes de pasar a real.'
+      resumen: 'Con una inversión reportada de USD 20 millones de Cambium Build (socia de Grupo Insud y Cambium Timber), avanza en Gobernador Virasoro (Corrientes) el montaje de la primera planta industrial de madera contralaminada (CLT y GLT) de Argentina, equipada con línea eslovena y puesta en marcha anunciada para fines de diciembre de 2026 / inicios de 2027. La novedad acerca la discusión global de mass timber al país, aunque su impacto real sobre la vivienda urbana en AMBA sigue sujeto a dos cuellos concretos: alrededor de 1.000 kilómetros de flete y escasez de cuadrillas capacitadas.',
+      queCambia: 'Proyectar en CLT en Buenos Aires deja de ser una referencia lejana de Europa y pasa a ser un ejercicio de logística, modulación de flete y capacitación de mano de obra. Sirve como punto de partida directo para cruzar costos reales y sistemas constructivos junto a Manú en Tanda 3.',
+      realPct: 72,
+      fuentePrimaria: 'Argentina Forestal (26/08/2026) — https://argentinaforestal.com/2026/08/26/con-una-inversion-de-usd-20-millones-cambium-build-pondra-en-marcha-en-2027'
     },
 
     /* ========================================================================
@@ -990,228 +1044,86 @@ window.POSMODERNECES_WEB = {
   ],
 
   /* ==========================================================================
-     AHORA MURO · Cronología de coyuntura, IA y oficio (3 meses · 18 titulares)
-     Estructura retrocompatible agregada para Web V2 Modular (estilo 2016.promo).
-     Todos los titulares permanecen en estado 'maqueta' hasta verificación en fuente primaria.
+     AHORA MURO · Lanzamiento Enero 2027 (1 mes · 6 titulares reales verificados)
+     Todas las fichas cuentan con fecha y fuente primaria verificada con Firecrawl
+     (04_INVESTIGACIONES/RADAR_SEMANAL_Y_TEMAS_2027.md §5 · aprobada 02/01/2027).
      ========================================================================== */
   ahoraMuro: [
     {
-      mes: 'Diciembre 2026',
-      slug: '2026-12',
+      mes: 'Enero 2027',
+      slug: '2027-01',
       titulares: [
         {
-          id: 'muro-2026-12-01',
-          titulo: 'Agentes autónomos y privacidad documental en estudios chicos',
-          fecha: '22/12/2026',
-          etiqueta: 'Ciberseguridad',
-          eje: 'IA y tecnología',
-          realPct: 82,
-          queCambia: 'Los equipos necesitan definir antes de cargar pliegos qué planos, presupuestos y datos de comitentes pueden salir del servidor local. Anonimizar planillas y revisar cláusulas de confidencialidad pasa a ser una rutina semanal de estudio.',
-          fuentePrimaria: 'Pendiente de enlace a informe primario de seguridad documental y fecha antes de pasar a real.',
-          itemId: 'ahora-01-agentes-privacidad',
-          estado: 'maqueta'
-        },
-        {
-          id: 'muro-2026-12-02',
-          titulo: 'La brecha del render-bait frente al corte constructivo 1:20',
+          id: 'muro-2027-01-01',
+          titulo: 'Patagonia a Venecia 2027: el pabellón que pregunta quién hace la arquitectura',
           fecha: '18/12/2026',
-          etiqueta: 'Visualización',
-          eje: 'Construcción',
+          etiqueta: 'Bienal de Venecia',
+          eje: 'Sociedad y política',
           realPct: 76,
-          queCambia: 'El render sigue cumpliendo una función valiosa para evaluar espacio y materialidad, siempre que acompañe un detalle verificable. Exigir cortes 1:20 y presupuesto de mantenimiento junto a cada pieza comercial frena promesas inviables en obra.',
-          fuentePrimaria: 'Pendiente de documentación comparada de concursos y obras locales antes de pasar a real.',
-          itemId: 'ahora-02-render-bait',
-          estado: 'maqueta'
+          queCambia: 'La discusión federal entra en la vidriera internacional principal del año y legitima abrir el registro hacia los oficios, la investigación y la docencia detrás de la obra construida. Sirve también como contexto directo para conversar con estudios argentinos que presentaron propuestas al concurso.',
+          fuentePrimaria: 'Secretaría de Cultura / Cancillería Argentina (argentina.gob.ar, 18/12/2026) — https://argentina.gob.ar/noticias/la-secretaria-de-cultura-anuncia-el-proyecto-que-representara-al-pais-en-la-20a-exposicion',
+          itemId: 'ahora-01-venecia-2027',
+          estado: 'real'
         },
         {
-          id: 'muro-2026-12-03',
-          titulo: 'Generadores 3D desde croquis: qué resuelven y dónde fallan en geometría',
-          fecha: '15/12/2026',
-          etiqueta: 'Herramientas',
+          id: 'muro-2027-01-02',
+          titulo: '10 gigantes se alían para traer data centers a Argentina: quién discute el territorio',
+          fecha: '29/12/2026',
+          etiqueta: 'Infraestructura IA',
           eje: 'IA y tecnología',
-          realPct: 38,
-          queCambia: 'Las mallas automáticas aceleran pruebas volumétricas tempranas en anteproyecto para conversar con comitentes. Para documentación ejecutiva y cómputos siguen requiriendo reconstrucción paramétrica completa por errores de escala y espesores.',
-          fuentePrimaria: 'Pendiente de prueba cronometrada en mesa de estudio y documentación técnica del software antes de pasar a real.',
-          estado: 'maqueta'
-        },
-        {
-          id: 'muro-2026-12-04',
-          titulo: 'Relevamiento de insumos en seco frente a obra húmeda en el AMBA',
-          fecha: '11/12/2026',
-          etiqueta: 'Costos de obra',
-          eje: 'Construcción',
-          realPct: 74,
-          queCambia: 'Acortar plazos de obra reduce exposición a variaciones de mano de obra y gastos generales fijos. En reformas urbanas de escala media, proyectar desde largos comerciales de perfiles y placas evita recortes costosos en obra.',
-          fuentePrimaria: 'Pendiente de cruce con presupuestos fechados de proveedores locales e índice CAC antes de pasar a real.',
-          estado: 'maqueta'
-        },
-        {
-          id: 'muro-2026-12-05',
-          titulo: 'Contratos por hora de dibujo bajo presión por automatización de detalles',
-          fecha: '07/12/2026',
-          etiqueta: 'Honorarios',
-          eje: 'Economía y oficio',
-          realPct: 85,
-          queCambia: 'Cotizar únicamente por cantidad de láminas o jornadas de CAD expone al estudio a perder margen apenas se automatizan tareas repetitivas. Migrar el presupuesto hacia entregables, coordinación de gremios y decisiones técnicas protege la tarifa.',
-          fuentePrimaria: 'Pendiente de datos del relevamiento trimestral Deshonorarios en Buenos Aires antes de pasar a real.',
-          estado: 'maqueta'
-        },
-        {
-          id: 'muro-2026-12-06',
-          titulo: 'Cierres de taller 2026: uso extendido de IA fuera de consigna docente',
-          fecha: '03/12/2026',
-          etiqueta: 'Formación',
-          eje: 'Sociedad y política',
-          realPct: 79,
-          queCambia: 'Estudiantes de años superiores ya incorporan asistentes de texto e imagen en entregas aunque las cátedras mantengan reglas informales. Explicitar criterios de autoría, fuente y verificación técnica ordena el aprendizaje mejor que prohibiciones genéricas.',
-          fuentePrimaria: 'Pendiente de consulta estructurada a docentes y estudiantes del AMBA antes de pasar a real.',
-          estado: 'maqueta'
-        }
-      ]
-    },
-    {
-      mes: 'Noviembre 2026',
-      slug: '2026-11',
-      titulares: [
-        {
-          id: 'muro-2026-11-01',
-          titulo: 'Planillas BIM y cómputos automáticos comprimidos en minutos',
-          fecha: '27/11/2026',
-          etiqueta: 'BIM + IA',
-          eje: 'IA y tecnología',
-          realPct: 88,
-          queCambia: 'Las rutinas conectadas a modelos BIM reducen drásticamente el tiempo de extracción de carpinterías, aberturas y planillas de locales. El rol inicial pasa de cargar datos repetitivos a auditar consistencia constructiva del modelo.',
-          fuentePrimaria: 'Pendiente de registro cronometrado verificable y documentación técnica de plugins BIM antes de pasar a real.',
-          itemId: 'ahora-03-bim-planillas',
-          estado: 'maqueta'
-        },
-        {
-          id: 'muro-2026-11-02',
-          titulo: 'Post render: peso documental de la obra habitada frente a la imagen sintética',
-          fecha: '23/11/2026',
-          etiqueta: 'Archivo visual',
-          eje: 'IA y tecnología',
-          realPct: 71,
-          queCambia: 'Cuando producir visualizaciones de alto impacto baja a pocos segundos, las imágenes previas a obra pierden capacidad probatoria por sí solas. Registrar obras terminadas, uso cotidiano y desgaste material vuelve a ser central para la credibilidad del estudio.',
-          fuentePrimaria: 'Pendiente de entrevistas primarias a fotógrafos de arquitectura y visualizadores antes de pasar a real.',
-          itemId: 'ahora-04-post-render-foto',
-          estado: 'maqueta'
-        },
-        {
-          id: 'muro-2026-11-03',
-          titulo: 'Plazos de obra y licencias: peso de las suscripciones de software en estudios chicos',
-          fecha: '18/11/2026',
-          etiqueta: 'Estructura fija',
-          eje: 'Economía y oficio',
-          realPct: 81,
-          queCambia: 'Sumar licencias CAD, BIM, suite gráfica y suscripciones de IA en dólares representa una porción creciente del gasto fijo mensual. Mapear herramientas realmente usadas cada semana evita pagar asientos ociosos en equipos de dos a cuatro personas.',
-          fuentePrimaria: 'Pendiente de relevamiento de listas oficiales de precios y consulta anónima a estudios chicos antes de pasar a real.',
-          estado: 'maqueta'
-        },
-        {
-          id: 'muro-2026-11-04',
-          titulo: 'Autoconstrucción en el AMBA: brecha entre formación proyectual y ciudad existente',
-          fecha: '14/11/2026',
-          etiqueta: 'Ciudad AMBA',
-          eje: 'Sociedad y política',
           realPct: 84,
-          queCambia: 'Gran parte del tejido residencial metropolitano se produce por fuera de encargos tradicionales de estudio. Integrar herramientas de diagnóstico patológico, reformas parciales y presupuestos acotados amplía el campo real de intervención profesional.',
-          fuentePrimaria: 'Pendiente de verificación de fuentes estadísticas censales y estudios urbanos del AMBA antes de pasar a real.',
-          estado: 'maqueta'
+          queCambia: 'La IA deja de discutirse solo como software de estudio y pasa a leerse como tipología física y territorial. Diferenciar anuncios en negociación de obras ya operativas —y exigir datos de energía y refrigeración— vuelve imprescindible la mirada arquitectónica y urbana sobre esta nueva infraestructura.',
+          fuentePrimaria: 'La Nación (29/12/2026, con referencias al memorándum de octubre 2026) — https://www.lanacion.com.ar/economia/IA/las-empresas-de-centros-de-datos-se-aliaron-en-la-argentina-que-buscan-y-cuales-son-los-desafios-del-nid29122026/',
+          itemId: 'ahora-02-datacenters-argentina',
+          estado: 'real'
         },
         {
-          id: 'muro-2026-11-05',
-          titulo: 'Promesas de diseño automático de plantas en un clic para lotes angostos',
-          fecha: '09/11/2026',
-          etiqueta: 'Termómetro',
-          eje: 'IA y tecnología',
-          realPct: 29,
-          queCambia: 'Las plataformas automáticas resuelven esquemas de zonificación preliminar sobre grillas regulares. Ante medianeras irregulares, patios de aire y luz, reglamentos locales y bajadas pluviales siguen arrojando plantas impracticables sin criterio técnico.',
-          fuentePrimaria: 'Pendiente de test comparativo documentado sobre un lote tipo de 8,66 m antes de pasar a real.',
-          estado: 'maqueta'
-        },
-        {
-          id: 'muro-2026-11-06',
-          titulo: 'Rehabilitación de PH y galpones: lectura previa de humedades y estructura',
-          fecha: '04/11/2026',
-          etiqueta: 'Reciclaje',
-          eje: 'Construcción',
-          realPct: 77,
-          queCambia: 'Relevar patologías de cubierta, instalaciones antiguas y muros portantes antes de cerrar anteproyecto evita desvíos severos en obra. Cotizar una etapa formal de diagnóstico separa el riesgo constructivo del diseño interior.',
-          fuentePrimaria: 'Pendiente de casos verificados con cómputos comparados antes de pasar a real.',
-          estado: 'maqueta'
-        }
-      ]
-    },
-    {
-      mes: 'Octubre 2026',
-      slug: '2026-10',
-      titulares: [
-        {
-          id: 'muro-2026-10-01',
-          titulo: 'Exportación remota de documentación BIM: techo salarial y rotación inicial',
-          fecha: '29/10/2026',
-          etiqueta: 'Remoto BIM',
+          id: 'muro-2027-01-03',
+          titulo: 'Construir en CABA ya roza $1,7 millones por m² (y falta el m² vendible)',
+          fecha: '19/11/2026 · CPAU dic. 2026',
+          etiqueta: 'Costos de obra',
           eje: 'Economía y oficio',
-          realPct: 86,
-          queCambia: 'Facturar en divisas desde Buenos Aires mejora el ingreso inicial respecto al mercado local, pero estanca el aprendizaje constructivo si el equipo nunca pisa obra. Los estudios que suman coordinación técnica retienen mejor tarifa que los que venden solo modelado.',
-          fuentePrimaria: 'Pendiente de entrevistas verificadas a coordinadores BIM y equipos exportadores locales antes de pasar a real.',
-          estado: 'maqueta'
+          realPct: 94,
+          queCambia: 'Cotizar o discutir honorarios frente a un comitente exige separar costo directo de obra, superficies comunes y costo total vendible, apoyando cada presupuesto en índices fechados y en la Calculadora de Honorarios CPAU en lugar de números de pasillo.',
+          fuentePrimaria: 'Índices CPAU Diciembre 2026 (PDF oficial) — https://static.cpau.org/.newsite/servicios/biblioteca/dsi/2026/%C3%ADndices/12.IC-Dic_2026.pdf · Datos IDECBA relevados en Primer Ladrillo (17/11/2026, rev. 22/11/2026) — https://primerladrillo.com.ar/nota/costo-construccion-m2-caba-julio-2026-idecba-1584840-por-metro-cuadrado-tipos-de-edificio',
+          itemId: 'ahora-03-costo-m2-caba',
+          estado: 'real'
         },
         {
-          id: 'muro-2026-10-02',
-          titulo: 'Madera laminada y prefabricación local: logística de taller a obra',
-          fecha: '24/10/2026',
-          etiqueta: 'Madera',
+          id: 'muro-2027-01-04',
+          titulo: '74% de los estudios ya usa IA, pero solo 17% cree que diseña mejor',
+          fecha: '22/07/2026 · balance dic. 2026',
+          etiqueta: 'Adopción IA',
+          eje: 'IA y tecnología',
+          realPct: 74,
+          queCambia: 'Es el aterrizaje directo en Web del Posteo #01 -> AHORA: el riesgo inmediato para quienes recién ingresan al oficio no es que una máquina reemplace la dirección de obra, sino que el mercado reduzca el espacio de aprendizaje inicial mientras prioriza velocidad sobre criterio proyectual.',
+          fuentePrimaria: 'RIBA (riba.org, 22/07/2026) — https://riba.org/news/ai-adoption-reaches-tipping-point-across-uk-architecture · Balance diciembre 2026 (The Envelope) — https://theenvelopeai.substack.com/p/2026-in-six-charts-2027-in-five-predictions',
+          itemId: 'ahora-04-riba-ia-2026',
+          estado: 'real'
+        },
+        {
+          id: 'muro-2027-01-05',
+          titulo: 'Faltan departamentos en Buenos Aires y sobran pisos de oficinas vacías: qué traba el pase',
+          fecha: '30/10/2026',
+          etiqueta: 'Reciclaje urbano',
           eje: 'Construcción',
-          realPct: 68,
-          queCambia: 'La precisión de mecanizado en taller exige cerrar ingeniería de uniones e instalaciones antes de fundar la platea. Los errores que en obra húmeda se absorben con revoque obligan aquí a proyectar tolerancias milimétricas desde el legajo.',
-          fuentePrimaria: 'Pendiente de fichas técnicas de fabricantes locales y visitas a obra documentadas antes de pasar a real.',
-          estado: 'maqueta'
+          realPct: 88,
+          queCambia: 'Esta ficha abre la agenda de reciclaje urbano en Ahora y cruza directamente con el ensayo largo de Dante Guastavino previsto para Voces en febrero de 2027 (reconversión de oficinas en CABA, referencias de Brasil y "La guerra de los lugares" de Raquel Rolnik).',
+          fuentePrimaria: 'Proyecto de Ley Legislatura CABA (12/06/2026) — https://parlamentaria.legislatura.gob.ar/pages/download.aspx?IdDoc=224636 · Cobertura caso Microcentro en La Nación (30/10/2026) — https://www.lanacion.com.ar/propiedades/inmuebles-comerciales/la-impensada-decision-que-tomaron-los-duenos-de-un-edificio-de-oficinas-del-microcentro-nid30102026',
+          itemId: 'ahora-05-oficinas-microcentro',
+          estado: 'real'
         },
         {
-          id: 'muro-2026-10-03',
-          titulo: 'Vivienda de inversión en lotes urbanos: ventilación y expensas de largo plazo',
-          fecha: '19/10/2026',
-          etiqueta: 'Vivienda',
-          eje: 'Sociedad y política',
-          realPct: 73,
-          queCambia: 'Maximizar superficie vendible a costa de iluminación natural y ventilación cruzada traslada costos permanentes de climatización y mantenimiento al consorcio. Medir desempeño térmico en anteproyecto da argumentos técnicos frente a planillas de desarrolladora.',
-          fuentePrimaria: 'Pendiente de relevamiento de casos habitados y planillas de expensas verificables antes de pasar a real.',
-          estado: 'maqueta'
-        },
-        {
-          id: 'muro-2026-10-04',
-          titulo: 'Asistentes de texto en pliegos y memorias: riesgo de especificaciones fantasma',
-          fecha: '14/10/2026',
-          etiqueta: 'Documentación',
-          eje: 'IA y tecnología',
-          realPct: 64,
-          queCambia: 'Generar pliegos con modelos de lenguaje ahorra tiempo de redacción base, aunque introduce materiales inexistentes en plaza o normas ajenas al país si se copia directo. Cada ítem de pliego exige revisión línea por línea contra catálogo local disponible.',
-          fuentePrimaria: 'Pendiente de auditoría de pliegos reales con directores de obra antes de pasar a real.',
-          estado: 'maqueta'
-        },
-        {
-          id: 'muro-2026-10-05',
-          titulo: 'Demos de video arquitectónico sintético: brecha frente a recorridos reales',
-          fecha: '08/10/2026',
-          etiqueta: 'Termómetro',
-          eje: 'IA y tecnología',
-          realPct: 33,
-          queCambia: 'Los clips generados por IA todavía deforman encuentros constructivos, carpinterías y escalas humanas al mover la cámara. Para comunicar una obra real siguen resultando más claros los planos ordenados y el registro en video propio de obra.',
-          fuentePrimaria: 'Pendiente de comparativa técnica documentada con casos verificables antes de pasar a real.',
-          estado: 'maqueta'
-        },
-        {
-          id: 'muro-2026-10-06',
-          titulo: 'Borde facultad y primer empleo: qué se negocia en la primera entrevista de estudio',
-          fecha: '02/10/2026',
-          etiqueta: 'Oficio joven',
-          eje: 'Economía y oficio',
-          realPct: 80,
-          queCambia: 'Conocer bandas salariales vigentes, modalidad de facturación y alcance real de tareas reduce acuerdos informales desequilibrados al ingresar al primer estudio. Publicar referencias abiertas ordena expectativas tanto para estudiantes como para titulares.',
-          fuentePrimaria: 'Pendiente de cruce con datos del primer relevamiento abierto a estudiantes y estudios sub-35 antes de pasar a real.',
-          estado: 'maqueta'
+          id: 'muro-2027-01-06',
+          titulo: 'Arranca la madera estructural industrial en Corrientes: ¿llega a obras en Buenos Aires?',
+          fecha: '26/08/2026 · puesta en marcha anunciada fin 2026 / inicio 2027',
+          etiqueta: 'Madera CLT',
+          eje: 'Construcción',
+          realPct: 72,
+          queCambia: 'Proyectar en CLT en Buenos Aires deja de ser una referencia lejana de Europa y pasa a ser un ejercicio de logística, modulación de flete y capacitación de mano de obra. Sirve como punto de partida directo para cruzar costos reales y sistemas constructivos junto a Manú en Tanda 3.',
+          fuentePrimaria: 'Argentina Forestal (26/08/2026) — https://argentinaforestal.com/2026/08/26/con-una-inversion-de-usd-20-millones-cambium-build-pondra-en-marcha-en-2027',
+          itemId: 'ahora-06-madera-clt-corrientes',
+          estado: 'real'
         }
       ]
     }

@@ -397,7 +397,7 @@
           if (inner) window.gsap.set(inner, { opacity: 1, scale: 1 });
           if (wordmark) window.gsap.set(wordmark, { opacity: 0, y: 10 });
           if (sub) window.gsap.set(sub, { opacity: 0, y: 6 });
-          if (eye) window.gsap.set(eye, { scale: 0, opacity: 0, transformOrigin: '260px 146px' });
+          if (eye) window.gsap.set(eye, { scale: 0, opacity: 0, svgOrigin: '260 146' });
 
           strokes.forEach(el => {
             const len = typeof el.getTotalLength === 'function' ? el.getTotalLength() : 600;
@@ -410,6 +410,7 @@
               curtain.classList.add('is-hidden');
               window.gsap.set(curtain, { clearProps: 'transform,opacity,pointerEvents' });
               if (inner) window.gsap.set(inner, { clearProps: 'transform,opacity' });
+              if (eye) window.gsap.set(eye, { clearProps: 'transform,opacity' });
               introTl = null;
             }
           });
@@ -809,6 +810,31 @@
         return escapeHtml(val);
       }
 
+      function formatSourceWithLinks(val) {
+        if (val == null || val === '' || String(val).trim().toLowerCase() === 'no informado') {
+          return '<span class="v2-uninformed">no informado</span>';
+        }
+        const str = String(val);
+        const urlRe = /https?:\/\/[^\s<>"']+/g;
+        let out = '';
+        let lastIdx = 0;
+        let m;
+        while ((m = urlRe.exec(str)) !== null) {
+          out += escapeHtml(str.slice(lastIdx, m.index));
+          let url = m[0];
+          let trail = '';
+          while (/[.,;)\]]$/.test(url)) {
+            trail = url.slice(-1) + trail;
+            url = url.slice(0, -1);
+          }
+          const safeHref = escapeHtml(url);
+          out += `<a class="v2-ahora-source-link" href="${safeHref}" target="_blank" rel="noopener noreferrer">${safeHref}</a>${escapeHtml(trail)}`;
+          lastIdx = urlRe.lastIndex;
+        }
+        out += escapeHtml(str.slice(lastIdx));
+        return out;
+      }
+
       function formatCosto(costo) {
         if (!costo || costo === 'no informado') return formatSpecVal('no informado');
         if (typeof costo === 'string') return formatSpecVal(costo);
@@ -1061,7 +1087,7 @@
 
                 <div class="v2-ahora-fs-source">
                   <div class="v2-ahora-fs-label">Fuente primaria verificable</div>
-                  <p class="v2-ahora-fs-source-text">${formatSpecVal(item.fuentePrimaria)}</p>
+                  <p class="v2-ahora-fs-source-text">${formatSourceWithLinks(item.fuentePrimaria)}</p>
                 </div>
 
                 <nav class="v2-ahora-fs-nav" aria-label="Navegación entre notas">
